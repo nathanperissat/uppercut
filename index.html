@@ -7,8 +7,8 @@
 <meta name="description" content="La newsletter gratuite des sports de combat : résultats, programme, actus et un exercice sur sac de frappe. 5 minutes, chaque lundi.">
 <meta property="og:title" content="Uppercut — Les sports de combat en 5 minutes">
 <meta property="og:description" content="MMA, boxe, muay thaï, K1 : l'essentiel de la semaine + un exercice sur sac. Gratuit, chaque lundi.">
-<link rel="icon" href="logo/logo_principal.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/logo/logo_principal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
 <style>
   /* HERO : tout tient dans l'écran, sans défiler (inspiré de the-nbs.fr) */
   .hero{min-height:calc(100svh - var(--nav-h));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px 48px}
@@ -51,17 +51,17 @@
 </head>
 <body>
 <header class="nav"><div class="nav-in">
-  <a class="brand" href="index.html" aria-label="Uppercut, accueil"><img src="logo/logo_principal.svg" alt=""><b>UPPERCUT</b></a>
+  <a class="brand" href="/" aria-label="Uppercut, accueil"><img src="/logo/logo_principal.svg" alt=""><b>UPPERCUT</b></a>
   <nav aria-label="Navigation principale"><ul class="nav-links">
-    <li><a href="index.html" aria-current="page">Accueil</a></li>
-    <li><a href="articles.html">Articles</a></li>
-    <li><a href="partenaires.html">Devenir partenaire</a></li>
+    <li><a href="/" aria-current="page">Accueil</a></li>
+    <li><a href="/articles/">Articles</a></li>
+    <li><a href="/partenaires/">Devenir partenaire</a></li>
   </ul></nav>
-  <a class="nav-cta" href="index.html#inscription">S&#39;abonner</a>
+  <a class="nav-cta" href="/" id="cta-nav">S&#39;abonner</a>
 </div></header>
 <main>
-  <section class="hero" id="inscription">
-    <img class="hero-logo" src="logo/logo_principal.svg" alt="">
+  <section class="hero">
+    <img class="hero-logo" src="/logo/logo_principal.svg" alt="">
     <div class="kicker">UPPERCUT · BY SYNERVO</div>
     <h1>Les sports de combat <span>en 5 minutes</span>, chaque lundi.</h1>
     <p class="lead">MMA, boxe, muay thaï, K1, galas français : on trie l'actu du week-end, on te dit <strong>pourquoi ça compte</strong> et on te donne <strong>un exercice à faire sur ton sac</strong>. Dans un mail gratuit.</p>
@@ -74,7 +74,7 @@
       </div>
       <label class="consent">
         <input type="checkbox" id="OPT_IN" name="OPT_IN" value="1" required>
-        <span>J'accepte de recevoir <strong>Uppercut</strong>, la newsletter de Synervo (actus des sports de combat et nouveautés du capteur Synervo). Je confirme avoir 15 ans ou plus et avoir lu la <a href="confidentialite.html">politique de confidentialité</a> et les <a href="mentions-legales.html">mentions légales</a>.</span>
+        <span>J'accepte de recevoir <strong>Uppercut</strong>, la newsletter de Synervo (actus des sports de combat et nouveautés du capteur Synervo). Je confirme avoir 15 ans ou plus et avoir lu la <a href="/confidentialite/">politique de confidentialité</a> et les <a href="/mentions-legales/">mentions légales</a>.</span>
       </label>
       <input type="text" name="email_address_check" value="" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="locale" value="fr">
@@ -82,22 +82,26 @@
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
     </form>
     <p class="reassure">Aucun spam. Désinscription en 1 clic. On ne revend jamais tes données.</p>
-    <a class="scroll-hint" href="#apercu">Voir le dernier numéro ↓</a>
+    <a class="scroll-hint" href="/" id="to-preview">Voir le dernier numéro ↓</a>
   </section>
 
   <section class="preview" id="apercu">
     <h2>Parcours le dernier numéro</h2>
     <p>Voilà à quoi ressemble Uppercut dans ta boîte mail.</p>
-    <div class="phone"><iframe src="numeros/dernier.html" title="Dernier numéro d'Uppercut"></iframe></div>
-    <a class="open" href="numeros/dernier.html" target="_blank" rel="noopener">Ouvrir en plein écran →</a>
+    <div class="phone"><iframe src="/numeros/dernier/" title="Dernier numéro d'Uppercut"></iframe></div>
+    <a class="open" href="/numeros/dernier/" target="_blank" rel="noopener">Ouvrir en plein écran →</a>
   </section>
 </main>
-<footer class="site">Uppercut by Synervo · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="partenaires.html">Devenir partenaire</a><br>Rédigé avec l&#39;aide de l&#39;IA, vérifié par l&#39;équipe.</footer>
+<footer class="site">Uppercut by Synervo · <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="/partenaires/">Devenir partenaire</a><br>Rédigé avec l&#39;aide de l&#39;IA, vérifié par l&#39;équipe.</footer>
 <script>
 (function(){
   // Provenance de l'inscription : ?source=instagram, meta, club-lannion… (attribut Brevo SOURCE)
   var src=new URLSearchParams(location.search).get('source');
   if(src){document.getElementById('SOURCE').value=src.slice(0,50);}
+  // URL propre : on retire ?source=… et tout #… de la barre d'adresse une fois la provenance mémorisée
+  if(location.search||location.hash){history.replaceState(null,'',location.pathname);}
+  document.getElementById('cta-nav').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});document.getElementById('EMAIL').focus({preventScroll:true});});
+  document.getElementById('to-preview').addEventListener('click',function(e){e.preventDefault();document.getElementById('apercu').scrollIntoView({behavior:'smooth'});});
 
   var form=document.getElementById('signup'),msg=document.getElementById('msg'),btn=document.getElementById('submit');
   function show(type,text){msg.className='msg '+type;msg.textContent=text;}
