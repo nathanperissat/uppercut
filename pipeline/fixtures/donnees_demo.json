@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-07",
+  "resultats": [
+    {"id": 1, "date": "2026-12-05", "evenement": "Événement Démo 1", "categorie": "Lightweight", "principal": true, "a": "Combattant A", "b": "Combattant B", "vainqueur": "Combattant A", "perdant": "Combattant B", "methode": "KO/TKO R2"},
+    {"id": 2, "date": "2026-12-05", "evenement": "Événement Démo 1", "categorie": "Welterweight", "principal": false, "a": "Combattant C", "b": "Combattant D", "vainqueur": "Combattant D", "perdant": "Combattant C", "methode": "décision"}
+  ],
+  "programme_mma": [
+    {"id": 3, "date": "2026-12-12", "evenement": "Événement Démo 2", "categorie": "Featherweight", "principal": true, "a": "Combattant E", "b": "Combattant F"}
+  ],
+  "programme_manuel": [
+    {"date": "2026-12-13", "heure": "20h00", "affiche": "Boxeur G vs Boxeur H", "evenement": "Gala Démo", "discipline": "Boxe", "diffuseur": "Chaîne Démo"}
+  ],
+  "actus": [
+    {"source": "Média Démo", "titre": "Combattant A s'impose au deuxième round", "resume": "Combattant A a battu Combattant B par KO au deuxième round.", "lien": "https://exemple.org/1", "date": "2026-12-06"},
+    {"source": "Média Démo", "titre": "Actu 2", "resume": "Résumé 2", "lien": "https://exemple.org/2", "date": "2026-12-06"},
+    {"source": "Média Démo", "titre": "Actu 3", "resume": "Résumé 3", "lien": "https://exemple.org/3", "date": "2026-12-05"},
+    {"source": "Média Démo", "titre": "Actu 4", "resume": "Résumé 4", "lien": "https://exemple.org/4", "date": "2026-12-05"},
+    {"source": "Média Démo", "titre": "Actu 5", "resume": "Résumé 5", "lien": "https://exemple.org/5", "date": "2026-12-04"}
+  ],
+  "manuels": {
+    "intro": "",
+    "labo": "Cette semaine, Jules a testé le capteur sur un sac de 30 kg.",
+    "tuto": {"titre": "Fiche démo", "texte": "Texte de la fiche démo.", "lien": "https://exemple.org/video", "valide_par": "Coach Démo"},
+    "stat": {"chiffre": "42", "texte": "Chiffre de démonstration.", "source": "Source démo"},
+    "sondage": {"question": "Tu t'entraînes sur un sac à la maison ?", "tally_url": "https://tally.so/r/demo", "choix": ["Oui", "Au club seulement", "Pas encore"]}
+  },
+  "alertes": []
+}

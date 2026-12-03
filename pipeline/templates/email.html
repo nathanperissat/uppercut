@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<title>Uppercut — {{objet}}</title>
+<style>
+  body{margin:0;padding:0;background:#14151B;}
+  a{color:#B8F529;}
+  @media (max-width:620px){ .wrap{width:100%!important;} .pad{padding-left:20px!important;padding-right:20px!important;} }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#14151B;">
+<div style="display:none;max-height:0;overflow:hidden;">{{preheader}}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#14151B;">
+<tr><td align="center" style="padding:24px 0;">
+<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;font-family:'Outfit',Arial,Helvetica,sans-serif;color:#FFFFFF;">
+
+  <tr><td class="pad" style="padding:8px 32px 24px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td style="vertical-align:middle;">
+        <span style="font-size:28px;font-weight:700;letter-spacing:1px;color:#B8F529;">UPPERCUT</span><br>
+        <span style="font-size:12px;color:#8C8C8C;">by Synervo · Les sports de combat en 5 minutes</span>
+      </td>
+      <td align="right" style="vertical-align:middle;font-size:12px;color:#8C8C8C;">N°{{numero}}<br>{{date}}</td>
+    </tr></table>
+  </td></tr>
+
+  <tr><td class="pad" style="padding:0 32px 24px 32px;font-size:16px;line-height:1.55;color:#FFFFFF;">
+    {{{intro}}}
+    <br><span style="color:#8C8C8C;font-size:14px;">— {{signature}}</span>
+  </td></tr>
+
+  <tr><td class="pad" style="padding:0 32px 24px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#2E2E37;border-radius:16px;">
+    <tr><td style="padding:24px;">
+      <span style="display:inline-block;background:#B8F529;color:#2E2E37;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;">LA UNE · {{une_tag}}</span>
+      <h1 style="margin:14px 0 10px 0;font-size:24px;line-height:1.25;font-weight:700;color:#FFFFFF;">{{une_titre}}</h1>
+      <p style="margin:0 0 12px 0;font-size:15px;line-height:1.55;"><strong style="color:#B8F529;">Le contexte.</strong> {{une_contexte}}</p>
+      <p style="margin:0 0 12px 0;font-size:15px;line-height:1.55;"><strong style="color:#B8F529;">Ce qui s'est passé.</strong> {{une_faits}}</p>
+      <p style="margin:0 0 12px 0;font-size:15px;line-height:1.55;"><strong style="color:#B8F529;">Pourquoi ça compte.</strong> {{une_enjeu}}</p>
+      <p style="margin:0 0 16px 0;font-size:15px;line-height:1.55;"><strong style="color:#B8F529;">Sur ton sac.</strong> {{une_sac}}</p>
+      <a href="{{une_source_lien}}" style="font-size:13px;color:#8C8C8C;">Source : {{une_source}}</a>
+    </td></tr></table>
+  </td></tr>
+
+  {{#has_resultats}}
+  <tr><td class="pad" style="padding:0 32px 8px 32px;"><h2 style="margin:0;font-size:16px;font-weight:700;color:#B8F529;">🥊 LES RÉSULTATS</h2></td></tr>
+  <tr><td class="pad" style="padding:0 32px 24px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.45;">
+      {{#resultats}}
+      <tr><td style="padding:8px 0;border-bottom:1px solid #2E2E37;">
+        <strong>{{vainqueur}}</strong> bat {{perdant}} <span style="color:#8C8C8C;">· {{methode}} · {{evenement}}</span>
+      </td></tr>
+      {{/resultats}}
+    </table>
+  </td></tr>
+  {{/has_resultats}}
+
+  <tr><td class="pad" style="padding:0 32px 8px 32px;"><h2 style="margin:0;font-size:16px;font-weight:700;color:#B8F529;">⚡ EN BREF</h2></td></tr>
+  <tr><td class="pad" style="padding:0 32px 24px 32px;font-size:14px;line-height:1.5;">
+    {{#breves}}
+    <p style="margin:0 0 12px 0;"><strong>{{titre}}</strong> {{texte}} <a href="{{lien}}" style="color:#8C8C8C;">({{source}})</a></p>
+    {{/breves}}
+  </td></tr>
+
+  {{#has_programme}}
+  <tr><td class="pad" style="padding:0 32px 8px 32px;"><h2 style="margin:0;font-size:16px;font-weight:700;color:#B8F529;">📅 AU PROGRAMME</h2></td></tr>
+  <tr><td class="pad" style="padding:0 32px 24px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.45;">
+      {{#programme}}
+      <tr>
+        <td width="90" style="padding:8px 0;color:#B8F529;font-weight:600;vertical-align:top;">{{jour}}<br><span style="color:#8C8C8C;font-weight:400;">{{heure}}</span></td>
+        <td style="padding:8px 0;vertical-align:top;"><strong>{{affiche}}</strong><br><span style="color:#8C8C8C;">{{evenement}}{{#diffuseur}} · {{diffuseur}}{{/diffuseur}}</span></td>
+      </tr>
+      {{/programme}}
+    </table>
+  </td></tr>
+  {{/has_programme}}
+
+  {{#tuto}}
+  <tr><td class="pad" style="padding:0 32px 24px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E8FCBB;border-radius:16px;">
+    <tr><td style="padding:24px;color:#2E2E37;">
+      <span style="font-size:11px;font-weight:700;letter-spacing:1px;">LE ROUND TECHNIQUE</span>
+      <h3 style="margin:8px 0 8px 0;font-size:18px;font-weight:700;color:#2E2E37;">{{titre}}</h3>
+      <p style="margin:0 0 12px 0;font-size:14px;line-height:1.55;color:#2E2E37;">{{texte}}</p>
+      {{#lien}}<a href="{{lien}}" style="display:inline-block;background:#2E2E37;color:#B8F529;font-size:14px;font-weight:600;padding:10px 18px;border-radius:999px;text-decoration:none;">Voir l'exercice ▶</a>{{/lien}}
+    </td></tr></table>
+  </td></tr>
+  {{/tuto}}
+
+  {{#stat}}
+  <tr><td class="pad" align="center" style="padding:0 32px 24px 32px;">
+    <span style="font-size:48px;font-weight:700;color:#B8F529;line-height:1;">{{chiffre}}</span><br>
+    <span style="font-size:14px;color:#FFFFFF;">{{texte}}</span><br>
+    <span style="font-size:12px;color:#8C8C8C;">Source : {{source}}</span>
+  </td></tr>
+  {{/stat}}
+
+  {{#sondage}}
+  <tr><td class="pad" style="padding:0 32px 24px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#2E2E37;border-radius:16px;">
+    <tr><td style="padding:24px;">
+      <span style="font-size:11px;font-weight:700;letter-spacing:1px;color:#B8F529;">TON AVIS EN 1 CLIC</span>
+      <p style="margin:8px 0 14px 0;font-size:16px;font-weight:600;">{{question}}</p>
+      {{#choix}}
+      <a href="{{lien}}" style="display:block;margin:0 0 8px 0;padding:12px 16px;border:1px solid #B8F529;border-radius:12px;color:#FFFFFF;text-decoration:none;font-size:14px;">{{label}}</a>
+      {{/choix}}
+      <p style="margin:8px 0 0 0;font-size:12px;color:#8C8C8C;">Résultats dans le prochain numéro.</p>
+    </td></tr></table>
+  </td></tr>
+  {{/sondage}}
+
+  {{#labo}}
+  <tr><td class="pad" style="padding:0 32px 24px 32px;font-size:14px;line-height:1.55;">
+    <h2 style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#B8F529;">🔬 DANS LE LABO SYNERVO</h2>
+    {{labo}}
+    {{#lien_beta}}<br><a href="{{lien_beta}}" style="font-weight:600;color:#B8F529;">Deviens bêta-testeur du capteur →</a>{{/lien_beta}}
+  </td></tr>
+  {{/labo}}
+
+  <tr><td class="pad" align="center" style="padding:8px 32px 24px 32px;">
+    <p style="margin:0 0 12px 0;font-size:14px;">Un partenaire d'entraînement qui devrait lire ça ?</p>
+    <a href="{{site}}/?source=partage" style="display:inline-block;background:#B8F529;color:#2E2E37;font-size:14px;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;">Transfère-lui Uppercut</a>
+  </td></tr>
+
+  <tr><td class="pad" style="padding:16px 32px 8px 32px;border-top:1px solid #2E2E37;font-size:11px;line-height:1.6;color:#8C8C8C;">
+    Rédigé avec l'aide de l'IA, vérifié par l'équipe Synervo (Nathan &amp; Jules).<br>
+    Tu reçois Uppercut parce que tu t'es inscrit sur uppercut.synervo.fr. <a href="{{site}}/partenaires" style="color:#8C8C8C;">Devenir partenaire</a> · <a href="{{site}}/confidentialite" style="color:#8C8C8C;">Confidentialité</a><br>
+    <a href="{{unsubscribe}}" style="color:#8C8C8C;">Se désinscrire</a>
+  </td></tr>
+
+</table>
+</td></tr></table>
+</body>
+</html>

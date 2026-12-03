@@ -1,0 +1,7 @@
+# Réglages Jekyll (GitHub Pages).
+# Les pages sont rangées dans pages/ : chacune indique son adresse en tête de fichier (permalink).
+# Ces dossiers restent dans le dépôt mais ne sont pas publiés sur le site :
+exclude:
+  - pipeline
+  - data
+  - README.md

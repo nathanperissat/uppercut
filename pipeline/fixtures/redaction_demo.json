@@ -1,0 +1,12 @@
+{
+  "objet": "Combattant A, la machine à KO ?",
+  "preheader": "Résultats, programme et un exercice sur sac.",
+  "une": {"tag": "MMA", "titre": "Combattant A, la machine à KO ?", "contexte": "Contexte démo.", "faits": "Combattant A a battu Combattant B par KO au deuxième round.", "enjeu": "Enjeu démo.", "sac": "Conseil démo.", "source": "Média Démo", "lien": "https://exemple.org/1"},
+  "breves": [
+    {"titre": "Brève 2", "texte": "Texte 2.", "source": "Média Démo", "lien": "https://exemple.org/2"},
+    {"titre": "Brève 3", "texte": "Texte 3.", "source": "Média Démo", "lien": "https://exemple.org/3"},
+    {"titre": "Brève inventée", "texte": "Lien hors sources.", "source": "Média Démo", "lien": "https://exemple.org/999"},
+    {"titre": "Brève 5", "texte": "Texte 5.", "source": "Média Démo", "lien": "https://exemple.org/5"}
+  ],
+  "posts_reseaux": []
+}

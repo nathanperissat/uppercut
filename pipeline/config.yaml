@@ -1,0 +1,32 @@
+# Configuration d'Uppercut. Aucune clé ici : elles sont dans les secrets GitHub.
+site: https://uppercut.synervo.fr
+timezone: Europe/Paris
+
+brevo:
+  list_id: 0            # À REMPLACER : ID de la liste « Uppercut » (Brevo > Contacts > Listes, colonne ID)
+  test_list_id: 0       # Optionnel : liste « Tests » (Nathan + Jules) pour recevoir le brouillon. 0 = pas d'envoi de test
+  sender_name: Nathan d'Uppercut
+  sender_email: nathan@synervo.fr
+  reply_to: synervo.app@gmail.com
+
+claude:
+  model_redaction: claude-sonnet-5-5   # rédaction (Une, brèves, objet)
+  max_tokens: 4000
+
+mma:
+  enabled: true
+  jours_resultats: 7     # résultats des 7 derniers jours
+  jours_programme: 14    # combats des 14 prochains jours
+  max_resultats: 8
+
+# Flux RSS d'actus. Titres + liens + résumés courts uniquement : l'IA reformule et renvoie vers la source.
+# À compléter avec des médias francophones (vérifier que chaque flux répond avant de l'ajouter).
+rss:
+  - nom: BBC Sport MMA
+    url: https://feeds.bbci.co.uk/sport/mixed-martial-arts/rss.xml
+  - nom: BBC Sport Boxe
+    url: https://feeds.bbci.co.uk/sport/boxing/rss.xml
+rss_max_age_jours: 8
+rss_max_items: 25
+
+signature_par_defaut: Nathan & Jules
