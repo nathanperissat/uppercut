@@ -51,30 +51,30 @@
 </head>
 <body>
 <header class="nav"><div class="nav-in">
-  <a class="brand" href="/" aria-label="Uppercut, accueil"><img src="/logo/logo_principal.svg" alt=""><b>UPPERCUT</b></a>
+  <a class="brand" href="/" aria-label="Uppercut, accueil"><img src="/logo/logo_principal.svg" alt=""></a>
   <nav aria-label="Navigation principale"><ul class="nav-links">
     <li><a href="/" aria-current="page">Accueil</a></li>
     <li><a href="/articles/">Articles</a></li>
     <li><a href="/partenaires/">Devenir partenaire</a></li>
   </ul></nav>
-  <a class="nav-cta" href="/" id="cta-nav">S&#39;abonner</a>
+  <a class="nav-cta" href="/" id="cta-nav">S&#39;inscrire</a>
 </div></header>
 <main>
   <section class="hero">
     <img class="hero-logo" src="/logo/logo_principal.svg" alt="">
     <div class="kicker">UPPERCUT · BY SYNERVO</div>
     <h1>Les sports de combat <span>en 5 minutes</span>, chaque lundi.</h1>
-    <p class="lead">MMA, boxe, muay thaï, K1, galas français : on trie l'actu de la semaine, on t'explique <strong>pourquoi ça compte</strong> et on te donne <strong>un exercice à faire sur ton sac</strong>. Tout ça gratuitement.</p>
+    <p class="lead">MMA, boxe anglaise, judo, JJB, muay thaï, karaté et taekwondo : on trie l'actu de la semaine, on t'explique <strong>pourquoi ça compte</strong> et on te donne <strong>un exercice à faire sur ton sac</strong>. Tout ça gratuitement.</p>
 
     <form class="signup" id="signup" method="POST" action="https://55284d33.sibforms.com/serve/MUIFAG8h5JdWZRQSffB-PQCeBEoWmHL9Vp89Un0HBv6XogwGtB1G7YXDOqTmuddVc2K0OBd5DX5wTmul8cRnc-gFJWIUn2g_vq7q5pd_qZo6q_mGuGud1GiNyHDlrIF9lQhC-YOOrD8gCJ5g78ySQGWcZ_684IaL8F4kNj7hNNsffIv3lfS0EqSq0ERhXA4zFnkIp1ZHEtQf7IHx6A==" novalidate>
       <div class="row">
         <label for="EMAIL" class="hp">Adresse e-mail</label>
         <input type="email" id="EMAIL" name="EMAIL" placeholder="Ton adresse e-mail" autocomplete="email" required>
-        <button type="submit" id="submit">S'abonner gratuitement</button>
+        <button type="submit" id="submit">S'inscrire gratuitement</button>
       </div>
       <label class="consent">
         <input type="checkbox" id="OPT_IN" name="OPT_IN" value="1" required>
-        <span>J'accepte de recevoir <strong>Uppercut</strong>, la newsletter de Synervo. Je confirme avoir 15 ans ou plus et avoir lu la <a href="/confidentialite/">politique de confidentialité</a> et les <a href="/mentions-legales/">mentions légales</a>.</span>
+        <span>J'accepte de recevoir <strong>Uppercut</strong> et les nouveautés de Synervo. Je confirme avoir 15 ans ou plus et avoir lu la <a href="/confidentialite/">politique de confidentialité</a> et les <a href="/mentions-legales/">mentions légales</a>.</span>
       </label>
       <input type="text" name="email_address_check" value="" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="locale" value="fr">
@@ -114,7 +114,7 @@
     // Envoi vers le formulaire Brevo. La réponse n'est pas lisible depuis notre domaine (no-cors) :
     // on affiche la confirmation dès que la requête est partie. Brevo envoie ensuite l'e-mail de double opt-in.
     fetch(form.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(form))})
-      .then(function(){show('ok','Ton inscription est validé !');form.reset();})
+      .then(function(){show('ok','Presque fini ! Clique sur le lien qu\u2019on vient de t\u2019envoyer par e-mail pour confirmer ton inscription (pense à vérifier tes spams).');form.reset();})
       .catch(function(){form.submit();}) // secours : envoi classique
       .finally(function(){btn.disabled=false;});
   });
