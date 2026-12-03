@@ -117,7 +117,7 @@ permalink: /
     // Envoi vers le formulaire Brevo. La réponse n'est pas lisible depuis notre domaine (no-cors) :
     // on affiche la confirmation dès que la requête est partie. Brevo envoie ensuite l'e-mail de double opt-in.
     fetch(form.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(form))})
-      .then(function(){show('ok','Presque fini ! Clique sur le lien qu\u2019on vient de t\u2019envoyer par e-mail pour confirmer ton inscription (pense à vérifier tes spams).');form.reset();})
+      .then(function(){window.location.href='/merci';})
       .catch(function(){form.submit();}) // secours : envoi classique
       .finally(function(){btn.disabled=false;});
   });
