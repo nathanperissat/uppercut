@@ -1,0 +1,42 @@
+name: Uppercut — brouillon hebdo
+
+on:
+  schedule:
+    - cron: "0 17 * * 0"   # dimanche 17:00 UTC = 18:00 à Paris en hiver (19:00 en été)
+  workflow_dispatch:
+    inputs:
+      sans_brevo:
+        description: "Test : ne pas créer de brouillon dans Brevo"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  brouillon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r pipeline/requirements.txt
+      - name: Générer le numéro
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          APISPORTS_KEY: ${{ secrets.APISPORTS_KEY }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.sans_brevo }}" = "true" ]; then
+            python -m pipeline.run --sans-brevo
+          else
+            python -m pipeline.run
+          fi
+      - name: Enregistrer la version web et le rapport
+        run: |
+          git config user.name "uppercut-bot"
+          git config user.email "uppercut-bot@users.noreply.github.com"
+          git add _brouillon data/numero.txt || true
+          git commit -m "Uppercut : brouillon du $(date +%F)" || echo "Rien à enregistrer"
+          git push
