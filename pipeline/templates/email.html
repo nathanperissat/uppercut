@@ -42,7 +42,7 @@
       <p style="margin:0 0 12px 0;font-size:15px;line-height:1.55;"><strong style="color:#B8F529;">Ce qui s'est passé.</strong> {{une_faits}}</p>
       <p style="margin:0 0 12px 0;font-size:15px;line-height:1.55;"><strong style="color:#B8F529;">Pourquoi ça compte.</strong> {{une_enjeu}}</p>
       <p style="margin:0 0 16px 0;font-size:15px;line-height:1.55;"><strong style="color:#B8F529;">Sur ton sac.</strong> {{une_sac}}</p>
-      <a href="{{une_source_lien}}" style="font-size:13px;color:#8C8C8C;">Source : {{une_source}}</a>
+      <span style="font-size:13px;color:#8C8C8C;">Source : {{une_source}}, « <a href="{{une_source_lien}}" style="color:#8C8C8C;">{{une_source_titre}}</a> »</span>
     </td></tr></table>
   </td></tr>
 
@@ -62,7 +62,7 @@
   <tr><td class="pad" style="padding:0 32px 8px 32px;"><h2 style="margin:0;font-size:16px;font-weight:700;color:#B8F529;">⚡ EN BREF</h2></td></tr>
   <tr><td class="pad" style="padding:0 32px 24px 32px;font-size:14px;line-height:1.5;">
     {{#breves}}
-    <p style="margin:0 0 12px 0;"><strong>{{titre}}</strong> {{texte}} <a href="{{lien}}" style="color:#8C8C8C;">({{source}})</a></p>
+    <p style="margin:0 0 14px 0;"><strong>{{titre}}</strong> {{texte}}<br><span style="font-size:12px;color:#8C8C8C;">Source : {{source}}, « <a href="{{lien}}" style="color:#8C8C8C;">{{source_titre}}</a> »</span></p>
     {{/breves}}
   </td></tr>
 
@@ -128,7 +128,7 @@
   </td></tr>
 
   <tr><td class="pad" style="padding:16px 32px 8px 32px;border-top:1px solid #2E2E37;font-size:11px;line-height:1.6;color:#8C8C8C;">
-    Rédigé avec l'aide de l'IA, vérifié par l'équipe Synervo (Nathan &amp; Jules).<br>
+    Uppercut est édité par Nathan Perissat et Jules Samson (projet Synervo) · contact : synervo.app@gmail.com<br>Rédigé avec l'aide de l'IA, vérifié par l'équipe. Les extraits et liens renvoient aux médias cités, propriétaires de leurs contenus.<br>
     Tu reçois Uppercut parce que tu t'es inscrit sur uppercut.synervo.fr. <a href="{{site}}/partenaires" style="color:#8C8C8C;">Devenir partenaire</a> · <a href="{{site}}/confidentialite" style="color:#8C8C8C;">Confidentialité</a><br>
     <a href="{{unsubscribe}}" style="color:#8C8C8C;">Se désinscrire</a>
   </td></tr>

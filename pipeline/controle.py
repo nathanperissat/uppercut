@@ -1,38 +1,95 @@
-"""Contrôles automatiques avant brouillon. Chaque problème est listé dans le rapport envoyé à l'équipe :
-le brouillon est quand même créé, c'est la relecture humaine qui tranche."""
+"""Contrôles automatiques avant brouillon, alignés sur la charte éditoriale (CHARTE_EDITORIALE.md).
+Chaque problème est listé dans le rapport : le brouillon est quand même créé, la relecture humaine tranche."""
 import re
 import requests
+
+# Mots qui signalent un sujet sensible (accusation, justice, dopage…) : relecture attentive obligatoire.
+SENSIBLES = r"accus|dopage|dopé|positif à|plainte|condamn|arrêt[ée]|garde à vue|enquête|tribunal|procès|violence|agress|tricher|triche|truqu|scandale|mensonge|menti"
+
+
+def _mots(t):
+    return re.findall(r"[a-zàâäéèêëïîôöùûüç0-9']+", t.lower())
+
+
+def _copie(texte, sources, n=8):
+    """Renvoie un passage de n mots consécutifs identique à une source (signe de copie), sinon None."""
+    m = _mots(texte)
+    s = " " + " ".join(_mots(sources)) + " "
+    for i in range(len(m) - n + 1):
+        bout = " ".join(m[i:i + n])
+        if f" {bout} " in s:
+            return bout
+    return None
 
 
 def controler(redac, donnees, verifier_liens=True):
     pb = []
-    liens_ok = {a["lien"] for a in donnees["actus"]}
-    sources = " ".join(f"{a['titre']} {a['resume']}" for a in donnees["actus"]).lower()
+    media = {a["lien"]: a["source"] for a in donnees["actus"]}
+    textes_sources = " ".join(f"{a['titre']} {a['resume']}" for a in donnees["actus"])
     une = redac.get("une", {})
+    breves = redac.get("breves", [])
+
+    # Règle 1 — source citée : chaque actu doit venir d'un article collecté (média + titre + lien affichés)
+    if une.get("lien") not in media:
+        pb.append("[Source] La Une renvoie vers un lien absent des articles collectés")
+    for i, b in enumerate(breves, 1):
+        if b.get("lien") not in media:
+            pb.append(f"[Source] Brève {i} : lien absent des articles collectés")
+
+    # Règle 2 — nos propres mots : pas de passage recopié
+    blocs = {"Une": " ".join(str(une.get(k, "")) for k in ("titre", "contexte", "faits", "enjeu", "sac"))}
+    blocs.update({f"Brève {i}": f"{b.get('titre', '')} {b.get('texte', '')}" for i, b in enumerate(breves, 1)})
+    for nom, texte in blocs.items():
+        bout = _copie(texte, textes_sources)
+        if bout:
+            pb.append(f"[Reformulation] {nom} reprend mot pour mot : « {bout} »")
+        if nom.startswith("Brève") and len(re.findall(r"[.!?](\s|$)", texte)) > 2:
+            pb.append(f"[Longueur] {nom} : plus de 2 phrases ?")
+
+    # Règle 4 — prudence : sujets sensibles et noms propres non sourcés
+    for nom, texte in blocs.items():
+        mots = sorted(set(m.group(0) for m in re.finditer(SENSIBLES, texte.lower())))
+        if mots:
+            pb.append(f"[Prudence] {nom} aborde un sujet sensible ({', '.join(mots)}) : vérifier le conditionnel et l'attribution à la source")
+    for nom_propre in set(re.findall(r"\b[A-ZÉÈ][a-zéèëïç]+(?:[- ][A-ZÉÈ][a-zéèëïç]+)+\b", blocs["Une"])):
+        if nom_propre.lower() not in textes_sources.lower():
+            pb.append(f"[Prudence] Une : « {nom_propre} » n'apparaît dans aucune source")
+
+    # Règle 6 — 2 articles maximum par média
+    compte = {}
+    for l in [une.get("lien")] + [b.get("lien") for b in breves]:
+        if l in media:
+            compte[media[l]] = compte.get(media[l], 0) + 1
+    for m, n in compte.items():
+        if n > 2:
+            pb.append(f"[Diversité] {n} articles de {m} (2 maximum)")
+
+    # Divers
     if len(redac.get("objet", "")) > 60:
-        pb.append(f"Objet trop long ({len(redac['objet'])} caractères)")
-    if une.get("lien") not in liens_ok:
-        pb.append("La Une renvoie vers un lien absent des actus collectées")
-    for i, b in enumerate(redac.get("breves", []), 1):
-        if b.get("lien") not in liens_ok:
-            pb.append(f"Brève {i} : lien absent des actus collectées")
-        if b.get("texte", "").count(".") > 3:
-            pb.append(f"Brève {i} : plus de 2 phrases ?")
-    # Noms propres de la Une absents des sources = risque d'invention
-    texte_une = " ".join(str(v) for k, v in une.items() if k not in ("lien", "source", "tag"))
-    for nom in set(re.findall(r"\b[A-ZÉÈ][a-zéèëïç]+(?:[- ][A-ZÉÈ][a-zéèëïç]+)+\b", texte_une)):
-        if nom.lower() not in sources:
-            pb.append(f"Une : « {nom} » n'apparaît dans aucune source, à vérifier")
-    total = " ".join([texte_une] + [b.get("texte", "") for b in redac.get("breves", [])])
-    if "[À COMPLÉTER]" in total:
-        pb.append("Des passages [À COMPLÉTER] restent à remplir")
-    if len(texte_une.split()) > 280:
-        pb.append(f"Une trop longue ({len(texte_une.split())} mots, cible 200)")
+        pb.append(f"[Objet] trop long ({len(redac['objet'])} caractères)")
+    tout = " ".join(blocs.values())
+    if "[À COMPLÉTER]" in tout:
+        pb.append("[À compléter] des passages restent à remplir")
+    if len(blocs["Une"].split()) > 280:
+        pb.append(f"[Longueur] Une trop longue ({len(blocs['Une'].split())} mots, cible 200)")
     if verifier_liens:
-        for l in {une.get("lien")} | {b.get("lien") for b in redac.get("breves", [])}:
+        for l in {une.get("lien")} | {b.get("lien") for b in breves}:
             try:
                 if l and requests.head(l, timeout=10, allow_redirects=True).status_code >= 400:
-                    pb.append(f"Lien en erreur : {l}")
+                    pb.append(f"[Lien] en erreur : {l}")
             except Exception:
-                pb.append(f"Lien injoignable : {l}")
+                pb.append(f"[Lien] injoignable : {l}")
+    return pb
+
+
+def controler_email(html):
+    """Règle 5 — RGPD / prospection : désinscription, identification de l'éditeur, absence d'images de médias."""
+    pb = []
+    if "{{ unsubscribe }}" not in html:
+        pb.append("[RGPD] Lien de désinscription absent")
+    if "édité par" not in html:
+        pb.append("[RGPD] Identification de l'éditeur absente du pied de page")
+    for src in re.findall(r'<img[^>]+src="([^"]+)"', html):
+        if "synervo.fr" not in src:
+            pb.append(f"[Images] Image externe interdite : {src}")
     return pb

@@ -44,6 +44,7 @@ def main():
     n, fnum = numero_suivant()
     email = rendu.assembler(cfg, donnees, redac, n, "email", rendu.liens_sondage(donnees["manuels"], "email"))
     web = rendu.assembler(cfg, donnees, redac, n, "web", rendu.liens_sondage(donnees["manuels"], "web"))
+    pbs += controle.controler_email(email)
 
     # Brouillons dans _brouillon/ : les dossiers commençant par « _ » ne sont pas publiés par GitHub Pages.
     # La version web n'est mise en ligne qu'au moment de l'envoi, avec le workflow « Publier ».
