@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-14",
+  "resultats": [
+    {
+      "evenement": "Fury vs Joshua, Cardiff",
+      "vainqueur": "Anthony Joshua",
+      "perdant": "Tyson Fury",
+      "methode": "Décision majoritaire (12 rounds)"
+    },
+    {
+      "evenement": "Fury vs Joshua, Cardiff",
+      "vainqueur": "Martin Bakole",
+      "perdant": "Deontay Wilder",
+      "methode": "KO au 3e round"
+    },
+    {
+      "evenement": "ARES 46",
+      "vainqueur": "Alexis Nicolas",
+      "perdant": "Bilal Bakhouche-Chareuf",
+      "methode": "Décision unanime"
+    },
+    {
+      "evenement": "PFL MENA 12",
+      "vainqueur": "Badreddine Diani",
+      "perdant": "Abdelkrim Zouad",
+      "methode": "Décision (titre welterweight)"
+    }
+  ],
+  "programme_mma": [],
+  "programme_manuel": [],
+  "actus": [
+    {
+      "source": "La Sueur",
+      "titre": "Anthony Joshua surclasse Tyson Fury sur 12 rounds",
+      "resume": "Anthony Joshua bat Tyson Fury par décision majoritaire après 12 rounds à Cardiff et prend la ceinture WBA Super des lourds, vacante.",
+      "lien": "https://lasueur.com/anthony-joshua-surclasse-tyson-fury-12-rounds-12-12-2026",
+      "date": "2026-12-12"
+    },
+    {
+      "source": "La Sueur",
+      "titre": "Oleksandr Usyk annonce deux gros objectifs pour 2027",
+      "resume": "Oleksandr Usyk vise une troisième confrontation avec Tyson Fury et une unification chez les lourds-légers contre David Benavidez en 2027.",
+      "lien": "https://lasueur.com/oleksandr-usyk-annonce-deux-gros-objectifs-pour-2027-12-12-2026",
+      "date": "2026-12-12"
+    },
+    {
+      "source": "La Sueur",
+      "titre": "Jake Paul réagit au choc entre Anthony Joshua et Tyson Fury",
+      "resume": "Jake Paul se moque d'un combat Joshua-Fury rempli de clinchs.",
+      "lien": "https://lasueur.com/jake-paul-reagit-au-choc-entre-anthony-joshua-et-tyson-fury-12-12-2026",
+      "date": "2026-12-12"
+    },
+    {
+      "source": "Boxemag",
+      "titre": "Martin Bakole réagit à sa victoire contre Deontay Wilder et fait une promesse",
+      "resume": "Martin Bakole met KO Deontay Wilder au troisième round à Cardiff et promet de devenir champion du monde l'an prochain.",
+      "lien": "https://boxemag.ouest-france.fr/boxe/martin-bakole-reagit-victoire-deontay-wilder/",
+      "date": "2026-12-12"
+    },
+    {
+      "source": "Boxemag",
+      "titre": "Tyson Fury réagit à sa défaite contre Anthony Joshua",
+      "resume": "Tyson Fury accepte sa défaite et reconnaît l'efficacité du clinch de Joshua.",
+      "lien": "https://boxemag.ouest-france.fr/boxe/tyson-fury-reagit-defaite-anthony-joshua/",
+      "date": "2026-12-12"
+    },
+    {
+      "source": "Boxemag",
+      "titre": "Vidéo Pesée Fury vs Joshua : Fury plus lourd, Bakole écrase Wilder de 38 kg — tous les poids",
+      "resume": "À la pesée, Fury pèse environ 8 kg de plus que Joshua et Bakole environ 38 kg de plus que Wilder.",
+      "lien": "https://boxemag.ouest-france.fr/resultat/boxe-resultat/pesee-fury-joshua-resultats-poids/",
+      "date": "2026-12-10"
+    },
+    {
+      "source": "ActuMMA",
+      "titre": "ARES 46 Barboza vs Bakhouche-Chareuf – Tous les résultats de la soirée",
+      "resume": "Alexis Nicolas bat Bilal Bakhouche-Chareuf par décision unanime ; Jade Jorand remporte la ceinture vacante des poids pailles.",
+      "lien": "https://www.actumma.com/ares-46-barboza-vs-bakhouche-chareuf-tous-les-resultats-de-la-soiree/195783/",
+      "date": "2026-12-12"
+    },
+    {
+      "source": "ActuMMA",
+      "titre": "Scandale des paris truqués à l'UFC, quatre anciens combattants poursuivis par la justice américaine",
+      "resume": "Quatre anciens combattants de l'UFC, dont James Krause et Darrick Minner, sont poursuivis par la justice fédérale américaine dans une affaire de paris présumés truqués.",
+      "lien": "https://www.actumma.com/scandale-des-paris-truques-a-lufc-quatre-anciens-combattants-poursuivis-par-la-justice-americaine/195746/",
+      "date": "2026-12-11"
+    },
+    {
+      "source": "Sherdog",
+      "titre": "Unbeaten Mauricio Partida gets new opponent for PFL Lyon on Dec. 19",
+      "resume": "Mauricio Partida affrontera Luciano Pereira au PFL Lyon le 19 décembre après le forfait de Jan Cieplowski.",
+      "lien": "https://www.sherdog.com/news/news/Unbeaten-Mauricio-Partida-gets-new-opponent-for-PFL-Lyon-on-Dec-19-203950",
+      "date": "2026-12-10"
+    },
+    {
+      "source": "Sherdog",
+      "titre": "Unbeaten Rowdy Montgomery steps into BKB title fight with Lorawnt-T Nelson",
+      "resume": "Rowdy Montgomery défie Lorawnt-T Nelson pour le titre BKB des super-moyens le 19 décembre, après le retrait de David Winiarski pour un problème de visa.",
+      "lien": "https://www.sherdog.com/news/news/Unbeaten-Rowdy-Montgomery-steps-into-BKB-title-fight-with-LorawntT-Nelson-203968",
+      "date": "2026-12-11"
+    },
+    {
+      "source": "Sherdog",
+      "titre": "Anthony Joshua beats Tyson Fury by majority decision as Cardiff boos",
+      "resume": "Anthony Joshua bat Tyson Fury par décision majoritaire au Principality Stadium de Cardiff, sous les sifflets.",
+      "lien": "https://www.sherdog.com/news/news/Anthony-Joshua-beats-Tyson-Fury-by-majority-decision-as-Cardiff-boos-203967",
+      "date": "2026-12-11"
+    }
+  ],
+  "manuels": {
+    "intro": "Salut la team 👋 Semaine chargée : un combat de géants qui a fait siffler tout un stade, un Bakole en mode bulldozer et une affaire qui secoue l'UFC. On t'explique tout en 5 minutes, café en main.",
+    "labo": "",
+    "tuto": null,
+    "stat": {
+      "chiffre": "38 kg",
+      "texte": "L'écart de poids entre Martin Bakole et Deontay Wilder à la pesée. Ça s'est vu dès le 3e round.",
+      "source": "Boxemag",
+      "lien": "https://boxemag.ouest-france.fr/resultat/boxe-resultat/pesee-fury-joshua-resultats-poids/"
+    },
+    "sondage": {
+      "question": "Fury vs Joshua : tu as trouvé ça…",
+      "choix": [
+        "Un vrai combat d'échecs",
+        "Trop de clinch, j'ai zappé",
+        "Je dormais (2h du mat')"
+      ],
+      "tally_url": "https://tally.so/r/ID-A-REMPLACER"
+    }
+  },
+  "alertes": []
+}

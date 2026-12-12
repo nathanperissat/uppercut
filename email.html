@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Uppercut — {{objet}}</title>
+<style>
+  body{margin:0;padding:0;background:#FFFFFF;}
+  a{color:#384E04;}
+  @media (max-width:620px){ .wrap{width:100%!important;} .pad{padding-left:18px!important;padding-right:18px!important;} .h1{font-size:24px!important;} }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#FFFFFF;">
+<div style="display:none;max-height:0;overflow:hidden;">{{preheader}}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background:#FFFFFF;">
+<tr><td align="center" style="padding:20px 0 32px 0;">
+<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;font-family:'Outfit',Arial,Helvetica,sans-serif;color:#14151B;">
+
+  <!-- EN-TÊTE -->
+  <tr><td class="pad" align="center" style="padding:0 28px 6px 28px;font-size:12px;color:#8C8C8C;">
+    <a href="{{site}}/numeros/dernier" style="color:#8C8C8C;">Lire en ligne</a>
+  </td></tr>
+  <tr><td class="pad" align="center" style="padding:10px 28px 4px 28px;">
+    <a href="{{site}}" style="text-decoration:none;"><img src="{{site}}/assets/logo/logo-email.png" width="52" height="52" alt="Uppercut by Synervo" style="display:block;width:52px;height:52px;border:0;border-radius:10px;"></a>
+  </td></tr>
+  <tr><td class="pad" align="center" style="padding:6px 28px 20px 28px;">
+    <div style="font-size:26px;font-weight:700;letter-spacing:1px;color:#14151B;">UPPERCUT</div>
+    <div style="font-size:13px;color:#5B5B66;">Les sports de combat en 5 minutes · N°{{numero}} · {{date}}</div>
+  </td></tr>
+  <tr><td class="pad" style="padding:0 28px;"><div style="height:4px;background:#B8F529;border-radius:4px;"></div></td></tr>
+
+  <!-- INTRO (écrite à la main) -->
+  <tr><td class="pad" style="padding:24px 28px 8px 28px;font-size:16px;line-height:1.6;color:#14151B;">
+    {{{intro}}}
+    <div style="margin-top:8px;font-size:14px;color:#5B5B66;">— {{signature}}</div>
+  </td></tr>
+
+  <!-- SOMMAIRE -->
+  <tr><td class="pad" style="padding:12px 28px 8px 28px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#F4F5F0" style="background:#F4F5F0;border-radius:10px;">
+      <tr><td style="padding:14px 18px;font-size:14px;line-height:1.7;color:#14151B;">
+        <strong>Au menu aujourd'hui :</strong><br>
+        🥊 {{une_titre}}<br>
+        ⚡ Le récap de la semaine en 4 brèves<br>
+        📅 Ce qui arrive : le calendrier et les combats à suivre
+      </td></tr>
+    </table>
+  </td></tr>
+
+  <!-- LE RÉCAP -->
+  <tr><td class="pad" style="padding:34px 28px 0 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td height="3" bgcolor="#14151B" style="height:3px;background:#14151B;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+  <tr><td class="pad" style="padding:26px 28px 6px 28px;"><span style="display:inline-block;background:#14151B;color:#B8F529;font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 10px;border-radius:4px;">LE RÉCAP DE LA SEMAINE</span></td></tr>
+
+  <!-- LA UNE -->
+  <tr><td class="pad" style="padding:12px 28px 6px 28px;">
+    <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#384E04;">LA UNE · {{une_tag}}</div>
+    <h1 class="h1" style="margin:6px 0 14px 0;font-size:27px;line-height:1.2;font-weight:700;color:#14151B;">{{une_titre}}</h1>
+  </td></tr>
+  <tr><td class="pad" style="padding:0 28px 8px 28px;font-size:16px;line-height:1.65;color:#14151B;">
+    <p style="margin:0 0 14px 0;"><strong>Le contexte :</strong> {{une_contexte}}</p>
+    <p style="margin:0 0 14px 0;"><strong>Ce qui s'est passé :</strong> {{une_faits}}</p>
+    <p style="margin:0 0 14px 0;"><strong>Pourquoi ça compte :</strong> {{une_enjeu}}</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px 0;"><tr>
+      <td width="4" bgcolor="#B8F529" style="background:#B8F529;border-radius:4px;"></td>
+      <td style="padding:10px 14px;background:#F4F5F0;font-size:15px;line-height:1.6;"><strong>🎯 Sur ton sac :</strong> {{une_sac}}</td>
+    </tr></table>
+    <p style="margin:0;font-size:13px;color:#5B5B66;">Source : {{une_source}}, « <a href="{{une_source_lien}}" style="color:#384E04;">{{une_source_titre}}</a> »</p>
+  </td></tr>
+
+  {{#has_resultats}}
+  <tr><td class="pad" style="padding:34px 28px 0 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td height="3" bgcolor="#14151B" style="height:3px;background:#14151B;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+  <tr><td class="pad" style="padding:26px 28px 6px 28px;"><h2 style="margin:0;font-size:24px;line-height:1.25;font-weight:700;color:#14151B;">🥊 Les résultats</h2></td></tr>
+  <tr><td class="pad" style="padding:0 28px 8px 28px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.5;">
+      {{#resultats}}
+      <tr><td style="padding:9px 0;border-bottom:1px solid #E6E6EA;">
+        <strong>{{vainqueur}}</strong> bat {{perdant}}<br><span style="font-size:13px;color:#5B5B66;">{{methode}} · {{evenement}}</span>
+      </td></tr>
+      {{/resultats}}
+    </table>
+  </td></tr>
+  {{/has_resultats}}
+
+  <tr><td class="pad" style="padding:34px 28px 0 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td height="3" bgcolor="#14151B" style="height:3px;background:#14151B;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+  <tr><td class="pad" style="padding:26px 28px 6px 28px;"><h2 style="margin:0;font-size:24px;line-height:1.25;font-weight:700;color:#14151B;">⚡ En bref</h2></td></tr>
+  <tr><td class="pad" style="padding:0 28px 8px 28px;font-size:15px;line-height:1.6;">
+    {{#breves}}
+    <p style="margin:0 0 16px 0;"><strong style="background:#E8FCBB;padding:0 3px;">{{titre}}</strong> {{texte}}<br><span style="font-size:12px;color:#5B5B66;">Source : {{source}}, « <a href="{{lien}}" style="color:#384E04;">{{source_titre}}</a> »</span></p>
+    {{/breves}}
+  </td></tr>
+
+  <!-- À VENIR -->
+  <tr><td class="pad" style="padding:34px 28px 0 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td height="3" bgcolor="#14151B" style="height:3px;background:#14151B;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+  <tr><td class="pad" style="padding:22px 28px 6px 28px;"><span style="display:inline-block;background:#14151B;color:#B8F529;font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 10px;border-radius:4px;">À VENIR</span></td></tr>
+  {{#has_programme}}
+  <tr><td class="pad" style="padding:14px 28px 6px 28px;"><h2 style="margin:0;font-size:24px;line-height:1.25;font-weight:700;color:#14151B;">📅 Le calendrier</h2></td></tr>
+  <tr><td class="pad" style="padding:0 28px 6px 28px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;">
+      {{#programme}}
+      <tr>
+        <td width="72" style="padding:10px 0;border-bottom:1px solid #E6E6EA;vertical-align:top;font-weight:700;color:#14151B;">{{jour}}<br><span style="font-weight:400;font-size:13px;color:#5B5B66;">{{heure}}</span></td>
+        <td style="padding:10px 6px;border-bottom:1px solid #E6E6EA;vertical-align:top;"><strong>{{affiche}}</strong><br><span style="font-size:13px;color:#5B5B66;">{{discipline}} · {{evenement}}{{#diffuseur}} · {{diffuseur}}{{/diffuseur}}</span></td>
+        <td width="66" align="right" style="padding:10px 0;border-bottom:1px solid #E6E6EA;vertical-align:top;"><a href="{{agenda}}" style="font-size:12px;font-weight:700;color:#384E04;white-space:nowrap;">+ agenda</a></td>
+      </tr>
+      {{/programme}}
+    </table>
+  </td></tr>
+  <tr><td class="pad" style="padding:6px 28px 8px 28px;"><a href="{{site}}/calendrier" style="font-size:14px;font-weight:700;color:#384E04;">Voir le calendrier complet →</a></td></tr>
+  {{/has_programme}}
+  {{#has_a_venir}}
+  <tr><td class="pad" style="padding:34px 28px 0 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td height="3" bgcolor="#14151B" style="height:3px;background:#14151B;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+  <tr><td class="pad" style="padding:22px 28px 6px 28px;"><h2 style="margin:0;font-size:24px;line-height:1.25;font-weight:700;color:#14151B;">🔎 Avant les combats</h2></td></tr>
+  <tr><td class="pad" style="padding:0 28px 8px 28px;font-size:15px;line-height:1.6;">
+    {{#a_venir}}
+    <p style="margin:0 0 16px 0;"><strong style="background:#E8FCBB;padding:0 3px;">{{titre}}</strong> {{texte}}<br><span style="font-size:12px;color:#5B5B66;">Source : {{source}}, « <a href="{{lien}}" style="color:#384E04;">{{source_titre}}</a> »</span></p>
+    {{/a_venir}}
+  </td></tr>
+  {{/has_a_venir}}
+  {{#has_matos}}
+  <tr><td class="pad" style="padding:34px 28px 0 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td height="3" bgcolor="#14151B" style="height:3px;background:#14151B;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+  <tr><td class="pad" style="padding:22px 28px 6px 28px;"><h2 style="margin:0;font-size:24px;line-height:1.25;font-weight:700;color:#14151B;">🧤 Côté matos</h2></td></tr>
+  <tr><td class="pad" style="padding:0 28px 8px 28px;font-size:15px;line-height:1.6;">
+    {{#matos}}
+    <p style="margin:0 0 16px 0;"><strong style="background:#E8FCBB;padding:0 3px;">{{titre}}</strong> {{texte}}<br><span style="font-size:12px;color:#5B5B66;">Source : {{source}}, « <a href="{{lien}}" style="color:#384E04;">{{source_titre}}</a> »</span></p>
+    {{/matos}}
+  </td></tr>
+  {{/has_matos}}
+
+  {{#tuto}}
+  <tr><td class="pad" style="padding:34px 28px 0 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td height="3" bgcolor="#14151B" style="height:3px;background:#14151B;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+  <tr><td class="pad" style="padding:22px 28px 8px 28px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#E8FCBB" style="background:#E8FCBB;border-radius:12px;"><tr><td style="padding:20px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#384E04;">LE ROUND TECHNIQUE</div>
+      <h3 style="margin:6px 0 8px 0;font-size:18px;color:#14151B;">{{titre}}</h3>
+      <p style="margin:0 0 12px 0;font-size:15px;line-height:1.6;color:#14151B;">{{texte}}</p>
+      {{#lien}}<a href="{{lien}}" style="display:inline-block;background:#14151B;color:#B8F529;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;">Voir l'exercice ▶</a>{{/lien}}
+    </td></tr></table>
+  </td></tr>
+  {{/tuto}}
+
+  {{#stat}}
+  <tr><td class="pad" style="padding:34px 28px 0 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td height="3" bgcolor="#14151B" style="height:3px;background:#14151B;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+  <tr><td class="pad" style="padding:22px 28px 8px 28px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#14151B" style="background:#14151B;border-radius:12px;"><tr><td align="center" style="padding:22px 18px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:2px;color:#8C8C8C;">LA STAT</div>
+      <div style="font-size:46px;font-weight:700;line-height:1.1;color:#B8F529;margin:4px 0;">{{chiffre}}</div>
+      <div style="font-size:15px;line-height:1.5;color:#FFFFFF;">{{texte}}</div>
+      <div style="font-size:12px;color:#8C8C8C;margin-top:6px;">Source : {{#lien}}<a href="{{lien}}" style="color:#8C8C8C;">{{source}}</a>{{/lien}}{{^lien}}{{source}}{{/lien}}</div>
+    </td></tr></table>
+  </td></tr>
+  {{/stat}}
+
+  {{#sondage}}
+  <tr><td class="pad" style="padding:34px 28px 0 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td height="3" bgcolor="#14151B" style="height:3px;background:#14151B;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+  <tr><td class="pad" style="padding:22px 28px 8px 28px;">
+    <h2 style="margin:0 0 8px 0;font-size:24px;line-height:1.25;font-weight:700;color:#14151B;">🗳️ Ton avis en 1 clic</h2>
+    <p style="margin:0 0 12px 0;font-size:16px;color:#14151B;">{{question}}</p>
+    {{#choix}}<a href="{{lien}}" style="display:block;margin:0 0 8px 0;padding:12px 16px;border:2px solid #14151B;border-radius:10px;color:#14151B;text-decoration:none;font-size:15px;font-weight:600;">{{label}}</a>{{/choix}}
+    <p style="margin:6px 0 0 0;font-size:12px;color:#5B5B66;">Clique ta réponse, puis valide sur la page qui s'ouvre (vote anonyme). Les résultats dans le prochain numéro.</p>
+    {{#resultat_precedent}}<p style="margin:12px 0 0 0;padding:10px 14px;background:#F4F5F0;border-radius:8px;font-size:14px;color:#14151B;"><strong>Le verdict de la semaine dernière :</strong> {{resultat_precedent}}</p>{{/resultat_precedent}}
+  </td></tr>
+  {{/sondage}}
+
+  {{#labo}}
+  <tr><td class="pad" style="padding:34px 28px 0 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td height="3" bgcolor="#14151B" style="height:3px;background:#14151B;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+  <tr><td class="pad" style="padding:22px 28px 8px 28px;font-size:15px;line-height:1.6;color:#14151B;">
+    <h2 style="margin:0 0 8px 0;font-size:24px;line-height:1.25;font-weight:700;color:#14151B;">🔬 Dans le labo Synervo</h2>
+    {{labo}}
+    {{#lien_beta}}<br><a href="{{lien_beta}}" style="font-weight:700;color:#384E04;">Deviens bêta-testeur du capteur →</a>{{/lien_beta}}
+  </td></tr>
+  {{/labo}}
+
+  <!-- PARTAGE -->
+  <tr><td class="pad" style="padding:34px 28px 0 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td height="3" bgcolor="#14151B" style="height:3px;background:#14151B;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+  <tr><td class="pad" align="center" style="padding:26px 28px 4px 28px;">
+    <h2 style="margin:0 0 6px 0;font-size:24px;line-height:1.25;font-weight:700;color:#14151B;">🤝 Fais tourner</h2>
+    <p style="margin:0 0 16px 0;font-size:15px;line-height:1.5;color:#14151B;">Un partenaire d'entraînement qui devrait lire ça ? Envoie-lui Uppercut en 2 secondes.</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr>
+      <td style="padding:0 5px 8px 5px;"><a href="{{partage_whatsapp}}" style="display:inline-block;background:#B8F529;color:#14151B;font-size:15px;font-weight:700;padding:13px 20px;border-radius:999px;text-decoration:none;">Sur WhatsApp</a></td>
+      <td style="padding:0 5px 8px 5px;"><a href="{{partage_mail}}" style="display:inline-block;background:#14151B;color:#B8F529;font-size:15px;font-weight:700;padding:13px 20px;border-radius:999px;text-decoration:none;">Par e-mail</a></td>
+    </tr></table>
+    <p style="margin:4px 0 0 0;font-size:12px;color:#5B5B66;">Ou transfère simplement cet e-mail. Ton pote s'inscrit ici : <a href="{{site}}/?source=partage" style="color:#384E04;">uppercut.synervo.fr</a></p>
+  </td></tr>
+
+  <!-- PIED DE PAGE -->
+  <tr><td class="pad" style="padding:26px 28px 0 28px;">
+    <div style="border-top:1px solid #E6E6EA;padding-top:16px;font-size:11px;line-height:1.6;color:#8C8C8C;text-align:center;">
+      Uppercut est édité par Nathan Perissat et Jules Samson (projet Synervo) · contact : synervo.app@gmail.com<br>
+      Rédigé avec l'aide de l'IA, vérifié par l'équipe. Les extraits et liens renvoient aux médias cités, propriétaires de leurs contenus.<br>
+      Tu reçois Uppercut parce que tu t'es inscrit sur uppercut.synervo.fr.<br>
+      <a href="{{site}}/partenaires" style="color:#8C8C8C;">Devenir partenaire</a> · <a href="{{site}}/confidentialite" style="color:#8C8C8C;">Confidentialité</a> · <a href="{{unsubscribe}}" style="color:#8C8C8C;">Se désinscrire</a>
+    </div>
+  </td></tr>
+
+</table>
+</td></tr></table>
+</body>
+</html>
