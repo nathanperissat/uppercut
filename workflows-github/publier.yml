@@ -1,0 +1,31 @@
+name: Uppercut — publier le numéro envoyé
+
+# Lundi 9h30 (heure de Paris en hiver) : si Brevo a bien envoyé la campagne, met la version web en ligne.
+# Si la campagne n'est pas envoyée, ne fait rien. Peut aussi être lancé à la main.
+on:
+  schedule:
+    - cron: "30 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Publier si envoyé
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: python -m pipeline.publier
+      - run: |
+          git config user.name "uppercut-bot"
+          git config user.email "uppercut-bot@users.noreply.github.com"
+          git add numeros data
+          git commit -m "Uppercut : numéro publié en ligne" || echo "Rien à publier"
+          git push

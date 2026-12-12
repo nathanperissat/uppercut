@@ -1,0 +1,10 @@
+[
+  {
+    "id": "exemple",
+    "titre": "Exemple de fiche (non publiée)",
+    "texte": "Une fiche n'est utilisée que si \"valide_par\" est rempli (nom du coach qui l'a relue).",
+    "lien": "",
+    "valide_par": "",
+    "utilise_le": ""
+  }
+]
