@@ -24,17 +24,38 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sans-brevo", action="store_true")
     ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--hors-api", metavar="DOSSIER",
+                    help="Mode abonnement : données et rédaction préparées par Claude dans le projet "
+                         "(DOSSIER/donnees.json + DOSSIER/redaction.json). Aucun appel à l'API Claude ni à Brevo.")
     args = ap.parse_args()
     cfg = yaml.safe_load((Path(__file__).parent / "config.yaml").read_text(encoding="utf-8"))
     aujourdhui = dt.datetime.now(ZoneInfo(cfg["timezone"])).date()
 
-    if args.demo:
+    if args.hors_api:
+        src = Path(args.hors_api)
+        donnees = json.loads((src / "donnees.json").read_text(encoding="utf-8"))
+        donnees.setdefault("manuels", collecte.manuels())
+        donnees.setdefault("alertes", [])
+        redac = json.loads((src / "redaction.json").read_text(encoding="utf-8"))
+        evts = calendrier.evenements(cfg, donnees)
+        calendrier.ecrire_json(evts)
+        pbs = controle.controler(redac, donnees, verifier_liens=False)
+        args.sans_brevo = True
+    elif args.demo:
         fx = Path(__file__).parent / "fixtures"
         donnees = json.loads((fx / "donnees_demo.json").read_text(encoding="utf-8"))
         redac = json.loads((fx / "redaction_demo.json").read_text(encoding="utf-8"))
         evts = calendrier.evenements(cfg, donnees)
         pbs = controle.controler(redac, donnees, verifier_liens=False)
     else:
+        # Vérifie les secrets avant de commencer, avec un message clair
+        requis = ["ANTHROPIC_API_KEY"] + ([] if args.sans_brevo else ["BREVO_API_KEY"])
+        manquants = [k for k in requis if not os.environ.get(k, "").strip()]
+        if manquants:
+            sys.exit("Secret(s) GitHub manquant(s) ou vide(s) : " + ", ".join(manquants)
+                     + ". À créer dans Settings > Secrets and variables > Actions > onglet Secrets > New repository secret.")
+        if not os.environ.get("APISPORTS_KEY", "").strip():
+            print("Attention : APISPORTS_KEY absent, pas de résultats ni de calendrier MMA.")
         donnees = collecte.tout(cfg, aujourdhui)
         if not donnees["actus"]:
             sys.exit("Aucune actu collectée : arrêt (vérifier les flux RSS).")

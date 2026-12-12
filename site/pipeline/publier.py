@@ -10,14 +10,33 @@ B, DATA = ROOT / "_brouillon", ROOT / "data"
 SITE = "https://uppercut.synervo.fr"
 
 
+def derniere_campagne_envoyee():
+    """Mode abonnement : le HTML est collé à la main dans Brevo, on retrouve la dernière campagne envoyée
+    dont le nom commence par « Uppercut », envoyée il y a moins de 3 jours."""
+    r = requests.get("https://api.brevo.com/v3/emailCampaigns",
+                     headers={"api-key": os.environ["BREVO_API_KEY"], "accept": "application/json"},
+                     params={"status": "sent", "limit": 20, "sort": "desc"}, timeout=30)
+    r.raise_for_status()
+    limite = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=3)
+    for c in r.json().get("campaigns", []):
+        envoi = c.get("sentDate") or c.get("scheduledAt") or ""
+        try:
+            quand = dt.datetime.fromisoformat(envoi.replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if c.get("name", "").lower().startswith("uppercut") and quand >= limite:
+            return c["id"]
+    return None
+
+
 def main():
     f = B / "rapport.json"
-    if not f.exists():
-        print("Pas de brouillon en attente."); return
-    rapport = json.loads(f.read_text(encoding="utf-8"))
-    cid = rapport.get("brevo_campagne")
+    rapport = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    rapport.setdefault("date", dt.date.today().isoformat())
+    rapport.setdefault("numero", "?")
+    cid = rapport.get("brevo_campagne") or derniere_campagne_envoyee()
     if not cid:
-        print("Le dernier brouillon n'a pas été créé dans Brevo (test) : rien à publier."); return
+        print("Aucune campagne Uppercut envoyée trouvée dans Brevo : rien à publier."); return
     cible = ROOT / "numeros" / f"{rapport['date']}.html"
     if cible.exists():
         print(f"Numéro du {rapport['date']} déjà publié."); return
