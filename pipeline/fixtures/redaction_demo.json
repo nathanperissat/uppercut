@@ -37,5 +37,13 @@
       "lien": "https://exemple.org/5"
     }
   ],
-  "posts_reseaux": []
+  "posts_reseaux": [],
+  "a_venir": [
+    {
+      "titre": "Affiche démo à suivre",
+      "texte": "Texte démo sur un combat à venir.",
+      "lien": "https://exemple.org/4"
+    }
+  ],
+  "matos": []
 }

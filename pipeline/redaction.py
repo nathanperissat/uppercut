@@ -7,7 +7,7 @@ PROMPT = (Path(__file__).parent / "prompts" / "style_uppercut.md").read_text(enc
 
 def medias_en_trop(redac, donnees):
     media = {a["lien"]: a["source"] for a in donnees["actus"]}
-    liens = [redac.get("une", {}).get("lien")] + [b.get("lien") for b in redac.get("breves", [])]
+    liens = [redac.get("une", {}).get("lien")] + [b.get("lien") for k in ("breves", "a_venir", "matos") for b in redac.get(k, [])]
     compte = {}
     for l in liens:
         if l in media:
@@ -15,11 +15,11 @@ def medias_en_trop(redac, donnees):
     return [m for m, n in compte.items() if n > 2]
 
 
-def rediger(cfg, donnees):
+def rediger(cfg, donnees, evts=()):
     import anthropic
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
     entree = {"actus": donnees["actus"], "resultats": donnees["resultats"],
-              "programme": donnees["programme_mma"] + donnees["programme_manuel"], "media_max": 2}
+              "calendrier": [{k: e[k] for k in ("date", "heure", "discipline", "affiche", "evenement")} for e in evts], "media_max": 2}
     msg = "Voici les données de la semaine (JSON). Rédige le numéro selon tes règles.\n\n" + json.dumps(entree, ensure_ascii=False)
     for essai in range(2):
         r = client.messages.create(model=cfg["claude"]["model_redaction"], max_tokens=cfg["claude"]["max_tokens"],

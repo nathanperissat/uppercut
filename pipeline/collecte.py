@@ -1,6 +1,6 @@
 """Collecte des données de la semaine : résultats et programme MMA (API-Sports), calendrier manuel,
 actus RSS, contenus manuels (intro, labo, tuto, stat, sondage)."""
-import csv, json, os, re, datetime as dt
+import csv, html, json, os, re, datetime as dt
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import requests, feedparser
@@ -90,8 +90,8 @@ def actus(cfg, aujourdhui):
             t = e.get("published_parsed") or e.get("updated_parsed")
             if t and dt.date(*t[:3]) < limite:
                 continue
-            resume = re.sub(r"<[^>]+>", "", e.get("summary", ""))[:400]
-            items.append({"source": src["nom"], "titre": e.get("title", "").strip(), "resume": resume.strip(),
+            resume = html.unescape(html.unescape(re.sub(r"<[^>]+>", "", e.get("summary", ""))))[:400]
+            items.append({"source": src["nom"], "titre": html.unescape(html.unescape(e.get("title", ""))).strip(), "resume": resume.strip(),
                           "lien": e.get("link", ""), "date": dt.date(*t[:3]).isoformat() if t else ""})
     items.sort(key=lambda x: x["date"], reverse=True)
     return items[: cfg["rss_max_items"]], alertes
@@ -103,7 +103,7 @@ def manuels():
     sondage = json.loads((DATA / "sondage.json").read_text(encoding="utf-8"))
     return {"intro": _lire_md("intro.md"), "labo": _lire_md("labo.md"),
             "tuto": tutos[0] if tutos else None, "stat": stats[0] if stats else None,
-            "sondage": sondage if sondage.get("question") and sondage.get("choix") and sondage.get("tally_url") else None}
+            "sondage": sondage if sondage.get("question") and len(sondage.get("choix") or []) >= 2 and sondage.get("tally_url") else None}
 
 
 def tout(cfg, aujourdhui):

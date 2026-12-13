@@ -1,12 +1,19 @@
 # Pipeline Uppercut (v0)
 
-Chaque **dimanche à 18h** (heure d'hiver), GitHub Actions :
-1. **collecte** les résultats et le programme MMA (API-Sports), le calendrier manuel (`data/calendrier.csv`), les actus RSS et les contenus manuels (`data/`) ;
-2. fait **rédiger** l'objet, la Une, les brèves et 3 posts réseaux par Claude. Les résultats et le programme ne passent pas par l'IA : ils sont affichés tels que fournis par les données ;
-3. **contrôle** le texte : liens présents dans les sources, noms propres retrouvés dans les sources, longueur, liens qui répondent ;
-4. crée un **brouillon** dans Brevo (jamais d'envoi automatique) et écrit le rapport dans l'onglet Actions.
+## Fonctionnement hebdomadaire (mode contrôle)
 
-**Lundi matin (15–20 min)** : lire le rapport dans GitHub > Actions, ouvrir le brouillon Brevo, écrire l'intro, corriger, envoyer. Ensuite, lancer le workflow **« Publier le numéro envoyé »** pour mettre la version web en ligne (`/numeros/dernier`).
+**Dimanche — générer (toi, 1 clic)** : GitHub > Actions > « Uppercut — générer la newsletter » > **Run workflow**.
+Le script :
+1. **collecte** les résultats de la semaine et le programme MMA (API-Sports), le calendrier manuel (`data/calendrier.csv`), les actus RSS (La Sueur, Sherdog, BBC Sport) et les contenus manuels (`data/`) ;
+2. fait **rédiger** par Claude le **récap de la semaine** (Une + brèves) et **ce qui arrive** (avant les combats, côté matos si une actu existe), selon la charte (`CHARTE_EDITORIALE.md`). Résultats et calendrier ne passent pas par l'IA ;
+3. **contrôle** le texte (sources, reformulation, prudence, 2 articles max par média, RGPD) ;
+4. crée un **brouillon dans Brevo** (rien n'est envoyé) et met à jour le calendrier interactif du site (`/calendrier`).
+
+**Dimanche — relire et valider (toi, 20 min)** : lire le résumé du run (points à vérifier), ouvrir le brouillon dans Brevo > Campagnes, écrire l'intro, corriger, puis **Programmer → lundi 7h00**. Sans cette action, rien ne part.
+
+**Lundi 9h30 — automatique** : si Brevo a bien envoyé la campagne, la version web du numéro envoyé (avec tes corrections) est publiée sur `/numeros/dernier`. Sinon, rien ne se passe.
+
+Tutos désactivés pour l'instant (`rubriques.tuto: false` dans `config.yaml`).
 
 ## À remplir chaque semaine (dans GitHub, crayon ✏️ sur le fichier)
 | Fichier | Quoi | Quand |
@@ -23,7 +30,7 @@ Chaque **dimanche à 18h** (heure d'hiver), GitHub Actions :
 - Secrets GitHub : `ANTHROPIC_API_KEY`, `BREVO_API_KEY`, `APISPORTS_KEY`.
 
 ## Tester
-- Sur GitHub : Actions > « Uppercut — brouillon hebdo » > Run workflow (case « sans Brevo » cochée par défaut) : rien n'est créé dans Brevo, le brouillon est enregistré dans `_brouillon/` (non publié sur le site).
+- Sur GitHub : Actions > « Uppercut — générer la newsletter » > Run workflow en **décochant** « Créer le brouillon dans Brevo » : simple aperçu dans `_brouillon/web.html` (non publié).
 - En local : `python -m pipeline.run --demo` (données fictives, aucun appel externe).
 
 ## À valider au premier vrai lancement

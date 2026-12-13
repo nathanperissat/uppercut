@@ -24,11 +24,28 @@ mma:
 rss:
   - nom: La Sueur
     url: https://www.lasueur.com/feed/
+  - nom: ActuMMA
+    url: https://www.actumma.com/feed/
+  - nom: Sherdog
+    url: https://www.sherdog.com/rss/news.xml
+  - nom: Boxemag
+    url: https://boxemag.ouest-france.fr/feed/
+  - nom: BoxeNet
+    url: https://www.boxenet.fr/feed/
   - nom: BBC Sport MMA
     url: https://feeds.bbci.co.uk/sport/mixed-martial-arts/rss.xml
   - nom: BBC Sport Boxe
     url: https://feeds.bbci.co.uk/sport/boxing/rss.xml
+  - nom: RMC Sport
+    url: https://rmcsport.bfmtv.com/rss/sports-de-combat/
 rss_max_age_jours: 8
 rss_max_items: 25
+
+# Rubriques actives (true / false)
+rubriques:
+  tuto: false        # pas de tutos pour l'instant
+  stat: true
+  sondage: true
+  labo: true
 
 signature_par_defaut: Nathan et Jules
