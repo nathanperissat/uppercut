@@ -1,6 +1,7 @@
 """Assemblage du numéro : template e-mail + version web.
 Structure : intro · LE RÉCAP (Une, résultats, brèves) · À VENIR (calendrier, avant les combats, côté matos) · rubriques."""
 import datetime as dt, html
+from urllib.parse import quote
 from pathlib import Path
 import chevron
 
@@ -24,19 +25,29 @@ def assembler(cfg, donnees, redac, numero, evts, version="email", sondage_liens=
     intro = m["intro"] or "<strong style='color:#ff6b6b'>[INTRO À ÉCRIRE PAR NATHAN OU JULES]</strong>"
     resultats = [{"vainqueur": r["vainqueur"], "perdant": r["perdant"], "methode": r["methode"], "evenement": r["evenement"]}
                  for r in donnees["resultats"]]
-    prog = evts[:8]
+    # Email : les combats des 14 prochains jours (8 max). La page /calendrier, elle, reçoit tout.
+    fin = (d + dt.timedelta(days=13)).isoformat()
+    prog = [e for e in evts if d.isoformat() <= e["date"] <= fin][:8]
+    msg = ("Je lis Uppercut, la newsletter sports de combat du lundi matin (5 min, gratuite). "
+           "Le numéro de la semaine et l'inscription ici : ")
     ctx = {
         "objet": redac["objet"], "preheader": redac["preheader"], "numero": numero, "date": f"{d.day} {MOIS[d.month-1]} {d.year}",
         "intro": html.escape(intro) if m["intro"] else intro, "signature": cfg["signature_par_defaut"],
         "une_tag": une["tag"], "une_titre": une["titre"], "une_contexte": une["contexte"], "une_faits": une["faits"],
         "une_enjeu": une["enjeu"], "une_sac": une["sac"], "une_source": une["source"], "une_source_titre": une["source_titre"], "une_source_lien": une["lien"],
-        "has_resultats": bool(resultats), "resultats": resultats, "breves": breves,
+        "has_resultats": bool(resultats), "resultats": resultats,
+        "resultats_sources": ", ".join(dict.fromkeys(r["source"] for r in donnees["resultats"] if r.get("source"))), "breves": breves,
         "has_programme": bool(prog), "programme": prog, "a_venir": a_venir, "has_a_venir": bool(a_venir),
         "matos": matos, "has_matos": bool(matos),
         "tuto": m["tuto"] if rub.get("tuto") else None,
         "stat": m["stat"] if rub.get("stat", True) else None,
         "labo": m["labo"] if rub.get("labo", True) else None, "lien_beta": None,
-        "sondage": ({"question": m["sondage"]["question"], "choix": sondage_liens} if rub.get("sondage", True) and m["sondage"] and sondage_liens else None),
+        "sondage": ({"question": m["sondage"]["question"], "choix": sondage_liens,
+                     "resultat_precedent": m["sondage"].get("resultat_precedent", "")}
+                    if rub.get("sondage", True) and m["sondage"] and sondage_liens else None),
+        "partage_whatsapp": "https://wa.me/?text=" + quote(msg + cfg["site"] + "/?source=partage-whatsapp"),
+        "partage_mail": "mailto:?subject=" + quote("Je te conseille Uppercut 🥊") + "&body="
+                        + quote("Salut,\n\n" + msg + cfg["site"] + "/?source=partage-mail\n"),
         "site": cfg["site"],
         # Brevo remplace {{ unsubscribe }} à l'envoi ; sur le web, lien vers la page d'accueil
         "unsubscribe": "{{ unsubscribe }}" if version == "email" else cfg["site"] + "/",
@@ -44,10 +55,12 @@ def assembler(cfg, donnees, redac, numero, evts, version="email", sondage_liens=
     return chevron.render(TPL, ctx)
 
 
-def liens_sondage(m, version="email"):
-    """Un lien par choix vers Tally ; l'e-mail du lecteur est passé en champ caché (personnalisation Brevo)."""
+def liens_sondage(m, version="email", site="", semaine=""):
+    """Sondage Tally : un lien par choix. Le paramètre ?choix= présélectionne la réponse dans le formulaire
+    (bloc à choix multiple avec « Default answer » = champ caché « choix »). Le lecteur n'a plus qu'à valider.
+    Aucune donnée personnelle n'est transmise à Tally."""
     s = m.get("sondage")
-    if not s:
+    if not s or not s.get("tally_url"):
         return None
-    email = "{{ contact.EMAIL }}" if version == "email" else ""
-    return [{"label": c, "lien": f"{s['tally_url']}?choix={c.replace(' ', '+')}&email={email}"} for c in s["choix"]]
+    base = s["tally_url"].rstrip("/")
+    return [{"label": c, "lien": f"{base}?choix={quote(c)}"} for c in s["choix"]]

@@ -41,11 +41,13 @@ def controler(redac, donnees, verifier_liens=True):
     # Règle 2 — nos propres mots : pas de passage recopié
     blocs = {"Une": " ".join(str(une.get(k, "")) for k in ("titre", "contexte", "faits", "enjeu", "sac"))}
     blocs.update({nom: f"{b.get('titre', '')} {b.get('texte', '')}" for nom, b in toutes})
+    titres = {nom: b.get("titre", "") for nom, b in toutes}  # le titre-chute ne compte pas dans les 2 phrases
     for nom, texte in blocs.items():
         bout = _copie(texte, textes_sources)
         if bout:
             pb.append(f"[Reformulation] {nom} reprend mot pour mot : « {bout} »")
-        if nom != "Une" and len(re.findall(r"[.!?](\s|$)", texte)) > 2:
+        corps = texte[len(titres.get(nom, "")):] if nom in titres else texte
+        if nom != "Une" and len(re.findall(r"[.!?](\s|$)", corps)) > 2:
             pb.append(f"[Longueur] {nom} : plus de 2 phrases ?")
 
     # Règle 4 — prudence : sujets sensibles et noms propres non sourcés

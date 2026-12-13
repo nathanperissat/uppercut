@@ -103,7 +103,7 @@ def manuels():
     sondage = json.loads((DATA / "sondage.json").read_text(encoding="utf-8"))
     return {"intro": _lire_md("intro.md"), "labo": _lire_md("labo.md"),
             "tuto": tutos[0] if tutos else None, "stat": stats[0] if stats else None,
-            "sondage": sondage if sondage.get("question") and sondage.get("choix") and sondage.get("tally_url") else None}
+            "sondage": sondage if sondage.get("question") and len(sondage.get("choix") or []) >= 2 and sondage.get("tally_url") else None}
 
 
 def tout(cfg, aujourdhui):

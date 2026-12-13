@@ -20,6 +20,17 @@ def numero_suivant():
     return n, f
 
 
+def numero_de_la_semaine(date_numero):
+    """Mode abonnement : un numéro par date d'envoi, stable si on régénère le même numéro plusieurs fois.
+    data/numeros.json garde la correspondance date -> n°. Les dossiers de test ne sont pas comptés."""
+    f = ROOT / "data" / "numeros.json"
+    table = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    if date_numero not in table:
+        table[date_numero] = max(table.values(), default=0) + 1
+        f.write_text(json.dumps(table, indent=2), encoding="utf-8")
+    return table[date_numero]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sans-brevo", action="store_true")
@@ -34,7 +45,17 @@ def main():
     if args.hors_api:
         src = Path(args.hors_api)
         donnees = json.loads((src / "donnees.json").read_text(encoding="utf-8"))
-        donnees.setdefault("manuels", collecte.manuels())
+        # Fichiers data/ de Nathan prioritaires ; à défaut, ce que Claude a préparé dans donnees.json
+        base = collecte.manuels()
+        for k, v in (donnees.get("manuels") or {}).items():
+            if v and not base.get(k):
+                base[k] = v
+        donnees["manuels"] = base
+        # Calendrier : data/calendrier.csv (4 mois) + combats repérés par Claude, sans doublon
+        jour = dt.date.fromisoformat(donnees["date"])
+        csv_evts = collecte.calendrier_manuel(cfg, jour - dt.timedelta(days=2), jours=120)
+        vus = {(e["date"], e["affiche"].lower()) for e in donnees.get("programme_manuel", [])}
+        donnees["programme_manuel"] = donnees.get("programme_manuel", []) + [e for e in csv_evts if (e["date"], e["affiche"].lower()) not in vus]
         donnees.setdefault("alertes", [])
         redac = json.loads((src / "redaction.json").read_text(encoding="utf-8"))
         evts = calendrier.evenements(cfg, donnees)
@@ -66,8 +87,10 @@ def main():
         pbs = controle.controler(redac, donnees)
 
     n, fnum = numero_suivant()
-    email = rendu.assembler(cfg, donnees, redac, n, evts, "email", rendu.liens_sondage(donnees["manuels"], "email"))
-    web = rendu.assembler(cfg, donnees, redac, n, evts, "web", rendu.liens_sondage(donnees["manuels"], "web"))
+    if args.hors_api and not str(args.hors_api).rstrip("/").endswith("-test"):
+        n = numero_de_la_semaine(donnees["date"])
+    email = rendu.assembler(cfg, donnees, redac, n, evts, "email", rendu.liens_sondage(donnees["manuels"], "email", cfg["site"], donnees["date"]))
+    web = rendu.assembler(cfg, donnees, redac, n, evts, "web", rendu.liens_sondage(donnees["manuels"], "web", cfg["site"], donnees["date"]))
     pbs += controle.controler_email(email)
 
     # Brouillons dans _brouillon/ : les dossiers commençant par « _ » ne sont pas publiés par GitHub Pages.

@@ -43,7 +43,7 @@ def evenements(cfg, donnees):
             debut, journee = dt.datetime(d.year, d.month, d.day, tzinfo=tz), True
         out.append({"debut": debut, "journee": journee, "discipline": c.get("discipline") or "Autre", "affiche": c["affiche"],
                     "evenement": c.get("evenement", ""), "diffuseur": c.get("diffuseur", "")})
-    out.sort(key=lambda e: e["debut"])
+    out.sort(key=lambda e: (e["debut"].date(), e["journee"], e["debut"]))  # le jour même : combats à heure connue d'abord
     for e in out:
         d = e["debut"]
         e["date"] = d.date().isoformat()

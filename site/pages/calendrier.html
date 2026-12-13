@@ -71,7 +71,7 @@ permalink: /calendrier
       b.onclick=function(){actif=c;Array.prototype.forEach.call(filtres.children,function(x){x.setAttribute('aria-pressed',x===b);});rendre();};
       filtres.appendChild(b);
     });
-    document.getElementById('maj').textContent='Mis à jour le '+new Date(d.maj+'T12:00:00').toLocaleDateString('fr-FR')+'. Sources : API-Sports (MMA) et calendrier Uppercut.';
+    document.getElementById('maj').textContent='Mis à jour le '+new Date(d.maj+'T12:00:00').toLocaleDateString('fr-FR')+'. Sources : calendrier Uppercut, mis à jour chaque semaine à partir des médias cités dans la newsletter. Horaires en heure de Paris, sous réserve de changement.';
     rendre();
   }).catch(function(){liste.innerHTML='<p>Le calendrier sera disponible avec le premier numéro.</p>';});
 })();
