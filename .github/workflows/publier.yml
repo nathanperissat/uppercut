@@ -1,6 +1,7 @@
 name: Uppercut — publier le numéro envoyé
 
-# Lundi 9h30 (heure de Paris en hiver) : si Brevo a bien envoyé la campagne, met la version web en ligne.
+# Lundi 9h30 (heure de Paris en hiver) : si Brevo a bien envoyé la campagne, met la version web en ligne
+# (/numeros/AAAA-MM-JJ et /numeros/dernier, affiché dans le téléphone de la page d'accueil).
 # Si la campagne n'est pas envoyée, ne fait rien. Peut aussi être lancé à la main.
 on:
   schedule:
@@ -9,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   publier:
@@ -23,9 +25,16 @@ jobs:
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
         run: python -m pipeline.publier
-      - run: |
+      - name: Enregistrer dans le dépôt
+        run: |
           git config user.name "uppercut-bot"
           git config user.email "uppercut-bot@users.noreply.github.com"
           git add numeros data
           git commit -m "Uppercut : numéro publié en ligne" || echo "Rien à publier"
           git push
+      # Un commit fait par un workflow ne relance pas GitHub Pages : on demande la reconstruction du site.
+      - name: Reconstruire le site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Reconstruction non lancee, faire un commit a la main pour mettre le site a jour."
