@@ -29,18 +29,25 @@ permalink: /merci
 <p style="max-width:560px;margin:0 auto 28px">Pour ne rien rater, ajoute <strong style="color:#B8F529">nathan@synervo.fr</strong> à tes contacts. Sur Gmail, si le mail arrive dans « Promotions », glisse-le dans « Principale ».</p>
 <p><a href="/numeros/dernier" style="display:inline-block;background:#B8F529;color:#2E2E37;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none">Lire le dernier numéro</a></p>
 <div style="margin-top:30px;background:#2E2E37;border-radius:18px;padding:20px;max-width:560px;margin-left:auto;margin-right:auto">
-<p style="color:#fff;font-weight:600;margin-bottom:12px">Un partenaire d'entraînement qui devrait lire ça ?</p>
+<p style="color:#fff;font-weight:600;margin-bottom:6px">Fais tourner Uppercut, gagne ta place en prévente</p>
+<p style="font-size:14px;margin-bottom:12px">Avec ton lien perso : <strong style="color:#B8F529">3 amis inscrits</strong> = accès prioritaire à la prévente du capteur Fraka + 10 % de remise. <a href="/parrainage">Voir les paliers</a></p>
+<p id="lien" style="font-size:14px;color:#fff;word-break:break-all;margin-bottom:10px"></p>
 <p><a id="wa" href="#" target="_blank" rel="noopener" style="display:inline-block;border:2px solid #B8F529;color:#B8F529;font-weight:700;padding:10px 20px;border-radius:999px;text-decoration:none;margin:4px">Partager sur WhatsApp</a>
-<a id="cp" href="#" style="display:inline-block;border:2px solid #B8F529;color:#B8F529;font-weight:700;padding:10px 20px;border-radius:999px;text-decoration:none;margin:4px">Copier le lien</a></p>
+<a id="cp" href="#" style="display:inline-block;border:2px solid #B8F529;color:#B8F529;font-weight:700;padding:10px 20px;border-radius:999px;text-decoration:none;margin:4px">Copier mon lien</a></p>
 <p id="ig" style="display:none;margin-top:10px"><a href="#" target="_blank" rel="noopener">Suis Uppercut sur Instagram →</a></p>
 </div>
 <script>
 (function(){
   var INSTAGRAM = "https://www.instagram.com/synervo.app/"; // même valeur que dans accueil.html ; vide = lien masqué
-  var msg="Je suis abonné à Uppercut, l'actu des sports de combat en 5 minutes chaque lundi. Gratuit : ";
-  document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(msg+'https://uppercut.synervo.fr/?source=partage-whatsapp');
+  var code='';try{code=sessionStorage.getItem('uppercut_code')||'';}catch(x){}
+  var base='https://uppercut.synervo.fr/?';
+  var lienWa=base+(code?'ref='+code+'&':'')+'source=partage-whatsapp';
+  var lienCp=base+(code?'ref='+code+'&':'')+'source=partage-lien';
+  if(code){document.getElementById('lien').textContent='Ton lien : uppercut.synervo.fr/?ref='+code;}
+  var msg="Je lis Uppercut, l'actu des sports de combat en 5 minutes chaque lundi. C'est gratuit, inscris-toi avec mon lien : ";
+  document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(msg+lienWa);
   document.getElementById('cp').addEventListener('click',function(e){e.preventDefault();var b=this;
-    navigator.clipboard.writeText('https://uppercut.synervo.fr/?source=partage-lien').then(function(){b.textContent='Lien copié !';});});
+    navigator.clipboard.writeText(lienCp).then(function(){b.textContent='Lien copié !';});});
   if(INSTAGRAM){var p=document.getElementById('ig');p.querySelector('a').href=INSTAGRAM;p.style.display='block';}
 })();
 </script>

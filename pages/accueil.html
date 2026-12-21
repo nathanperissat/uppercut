@@ -78,6 +78,7 @@ permalink: /
   .final{padding:72px 24px;text-align:center;border-top:1px solid var(--card)}
   .btn{display:inline-block;background:var(--lime);color:#2E2E37;font-weight:700;padding:16px 28px;border-radius:999px;text-decoration:none;font-size:17px}
   .insta{display:none;margin-top:18px;color:var(--lime);font-weight:600}
+  .invite{display:none;background:var(--card);color:var(--lime-pale);border-radius:999px;padding:8px 18px;font-size:14px;font-weight:600;margin-bottom:18px}
 </style>
 </head>
 <body>
@@ -94,6 +95,7 @@ permalink: /
 <main>
   <section class="hero">
     <img class="hero-logo" src="/assets/logo/logo_principal.svg" alt="">
+    <div class="invite" id="invite">Un partenaire d'entraînement t'invite à lire Uppercut 🥊</div>
     <div class="kicker">UPPERCUT · BY SYNERVO</div>
     <h1>Les sports de combat <span>en 5 minutes</span>, chaque lundi.</h1>
     <p class="lead">Chaque lundi matin, l'essentiel du MMA, de la boxe, du muay thaï et des autres sports de combat : <strong>les résultats</strong>, <strong>le programme des combats à venir</strong> (heure de Paris + diffuseur) et <strong>un conseil à appliquer sur ton sac</strong>. Gratuit.</p>
@@ -112,6 +114,8 @@ permalink: /
       <input type="text" name="email_address_check" value="" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="locale" value="fr">
       <input type="hidden" name="SOURCE" id="SOURCE" value="direct">
+      <input type="hidden" name="CODE" id="CODE" value="">
+      <input type="hidden" name="PARRAIN" id="PARRAIN" value="">
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
     </form>
     <p class="reassure">Gratuit · Aucun spam · Désinscription en 1 clic</p>
@@ -172,8 +176,15 @@ permalink: /
     document.getElementById('next').style.display='block';
   }).catch(function(){});
   // Provenance de l'inscription : ?source=instagram, meta, club-lannion… (attribut Brevo SOURCE)
-  var src=new URLSearchParams(location.search).get('source');
+  var qs=new URLSearchParams(location.search);
+  var src=qs.get('source');
   if(src){document.getElementById('SOURCE').value=src.slice(0,50);}
+  // Parrainage : ?ref=CODE du parrain (attribut Brevo PARRAIN) ; chaque nouvel inscrit reçoit son propre CODE
+  var ref=(qs.get('ref')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);
+  if(ref.length>=4){document.getElementById('PARRAIN').value=ref;if(!src){document.getElementById('SOURCE').value='parrainage';}document.getElementById('invite').style.display='inline-block';}
+  var ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=new Uint8Array(6),code='';
+  crypto.getRandomValues(r);for(var i=0;i<6;i++){code+=ABC[r[i]%ABC.length];}
+  document.getElementById('CODE').value=code;
   // URL propre : on retire ?source=… et tout #… de la barre d'adresse une fois la provenance mémorisée
   if(location.search||location.hash){history.replaceState(null,'',location.pathname);}
   document.getElementById('cta-nav').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});document.getElementById('EMAIL').focus({preventScroll:true});});
@@ -191,7 +202,7 @@ permalink: /
     // Envoi vers le formulaire Brevo. La réponse n'est pas lisible depuis notre domaine (no-cors) :
     // on affiche la confirmation dès que la requête est partie. Brevo envoie ensuite l'e-mail de double opt-in.
     fetch(form.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(form))})
-      .then(function(){window.location.href='/merci';})
+      .then(function(){try{sessionStorage.setItem('uppercut_code',code);}catch(x){}window.location.href='/merci';})
       .catch(function(){form.submit();}) // secours : envoi classique
       .finally(function(){btn.disabled=false;});
   });
