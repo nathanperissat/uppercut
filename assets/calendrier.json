@@ -1,66 +1,6 @@
 {
- "maj": "2026-12-13",
+ "maj": "2026-12-21",
  "evenements": [
-  {
-   "date": "2026-12-19",
-   "jour": "Sam. 19",
-   "heure": "21h00",
-   "iso": "2026-12-19T21:00:00+01:00",
-   "journee": false,
-   "discipline": "MMA",
-   "affiche": "Taylor Lapilus vs Mitch McKee",
-   "evenement": "PFL Lyon (LDLC Arena) · titre poids coqs · carte principale (prélims 17h00)",
-   "diffuseur": "RMC Sport",
-   "agenda": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Taylor+Lapilus+vs+Mitch+McKee+%28MMA%29&dates=20261219T200000Z%2F20261219T230000Z&details=PFL+Lyon+%28LDLC+Arena%29+%C2%B7+titre+poids+coqs+%C2%B7+carte+principale+%28pr%C3%A9lims+17h00%29+%C2%B7+RMC+Sport+%C2%B7+Calendrier+Uppercut+%3A+https%3A%2F%2Fuppercut.synervo.fr%2Fcalendrier"
-  },
-  {
-   "date": "2026-12-19",
-   "jour": "Sam. 19",
-   "heure": "",
-   "iso": "2026-12-19T00:00:00+01:00",
-   "journee": true,
-   "discipline": "MMA",
-   "affiche": "Mauricio Partida vs Luciano Pereira",
-   "evenement": "PFL Lyon (LDLC Arena)",
-   "diffuseur": "RMC Sport",
-   "agenda": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mauricio+Partida+vs+Luciano+Pereira+%28MMA%29&dates=20261219%2F20261220&details=PFL+Lyon+%28LDLC+Arena%29+%C2%B7+RMC+Sport+%C2%B7+Calendrier+Uppercut+%3A+https%3A%2F%2Fuppercut.synervo.fr%2Fcalendrier"
-  },
-  {
-   "date": "2026-12-19",
-   "jour": "Sam. 19",
-   "heure": "",
-   "iso": "2026-12-19T00:00:00+01:00",
-   "journee": true,
-   "discipline": "Boxe",
-   "affiche": "Devin Haney vs Liam Paro",
-   "evenement": "San Francisco · unification WBO/IBF welters",
-   "diffuseur": "",
-   "agenda": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Devin+Haney+vs+Liam+Paro+%28Boxe%29&dates=20261219%2F20261220&details=San+Francisco+%C2%B7+unification+WBO%2FIBF+welters+%C2%B7+Calendrier+Uppercut+%3A+https%3A%2F%2Fuppercut.synervo.fr%2Fcalendrier"
-  },
-  {
-   "date": "2026-12-19",
-   "jour": "Sam. 19",
-   "heure": "",
-   "iso": "2026-12-19T00:00:00+01:00",
-   "journee": true,
-   "discipline": "Boxe",
-   "affiche": "Anthony Cacace vs Nick Ball",
-   "evenement": "Belfast · titre WBA super-plumes",
-   "diffuseur": "",
-   "agenda": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Anthony+Cacace+vs+Nick+Ball+%28Boxe%29&dates=20261219%2F20261220&details=Belfast+%C2%B7+titre+WBA+super-plumes+%C2%B7+Calendrier+Uppercut+%3A+https%3A%2F%2Fuppercut.synervo.fr%2Fcalendrier"
-  },
-  {
-   "date": "2026-12-19",
-   "jour": "Sam. 19",
-   "heure": "",
-   "iso": "2026-12-19T00:00:00+01:00",
-   "journee": true,
-   "discipline": "Boxe à mains nues",
-   "affiche": "Lorawnt-T Nelson vs Rowdy Montgomery",
-   "evenement": "BKB · titre super-moyens",
-   "diffuseur": "",
-   "agenda": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Lorawnt-T+Nelson+vs+Rowdy+Montgomery+%28Boxe+%C3%A0+mains+nues%29&dates=20261219%2F20261220&details=BKB+%C2%B7+titre+super-moyens+%C2%B7+Calendrier+Uppercut+%3A+https%3A%2F%2Fuppercut.synervo.fr%2Fcalendrier"
-  },
   {
    "date": "2026-12-24",
    "jour": "Jeu. 24",
@@ -165,9 +105,9 @@
    "journee": true,
    "discipline": "MMA",
    "affiche": "UFC Cleveland",
-   "evenement": "dont Cody Garbrandt vs Carlos Vera (dernier combat de Garbrandt)",
+   "evenement": "dont Manon Fiorot vs Cong Wang et Cody Garbrandt vs Carlos Vera",
    "diffuseur": "",
-   "agenda": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=UFC+Cleveland+%28MMA%29&dates=20270213%2F20270214&details=dont+Cody+Garbrandt+vs+Carlos+Vera+%28dernier+combat+de+Garbrandt%29+%C2%B7+Calendrier+Uppercut+%3A+https%3A%2F%2Fuppercut.synervo.fr%2Fcalendrier"
+   "agenda": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=UFC+Cleveland+%28MMA%29&dates=20270213%2F20270214&details=dont+Manon+Fiorot+vs+Cong+Wang+et+Cody+Garbrandt+vs+Carlos+Vera+%C2%B7+Calendrier+Uppercut+%3A+https%3A%2F%2Fuppercut.synervo.fr%2Fcalendrier"
   },
   {
    "date": "2027-02-20",
@@ -177,9 +117,9 @@
    "journee": true,
    "discipline": "MMA",
    "affiche": "Sean Strickland vs Nassourdine Imavov",
-   "evenement": "UFC 337 (Kia Center, Orlando) · titre des moyens",
+   "evenement": "UFC 337 (Kia Center, Orlando) · titre des moyens · aussi Jourdain vs Font, Borralho vs Rodrigues",
    "diffuseur": "",
-   "agenda": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sean+Strickland+vs+Nassourdine+Imavov+%28MMA%29&dates=20270220%2F20270221&details=UFC+337+%28Kia+Center%2C+Orlando%29+%C2%B7+titre+des+moyens+%C2%B7+Calendrier+Uppercut+%3A+https%3A%2F%2Fuppercut.synervo.fr%2Fcalendrier"
+   "agenda": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sean+Strickland+vs+Nassourdine+Imavov+%28MMA%29&dates=20270220%2F20270221&details=UFC+337+%28Kia+Center%2C+Orlando%29+%C2%B7+titre+des+moyens+%C2%B7+aussi+Jourdain+vs+Font%2C+Borralho+vs+Rodrigues+%C2%B7+Calendrier+Uppercut+%3A+https%3A%2F%2Fuppercut.synervo.fr%2Fcalendrier"
   },
   {
    "date": "2027-02-27",
