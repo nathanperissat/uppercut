@@ -7,9 +7,9 @@ permalink: /
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Uppercut — Les sports de combat en 5 minutes, chaque lundi</title>
-<meta name="description" content="La newsletter gratuite des sports de combat : résultats, programme, actus et un exercice sur sac de frappe. 5 minutes, chaque lundi.">
+<meta name="description" content="La newsletter gratuite des sports de combat : résultats, programme des combats (heure de Paris + diffuseur) et un conseil à appliquer sur ton sac. 5 minutes, chaque lundi.">
 <meta property="og:title" content="Uppercut — Les sports de combat en 5 minutes">
-<meta property="og:description" content="MMA, boxe, muay thaï, K1 : l'essentiel de la semaine + un exercice sur sac. Gratuit, chaque lundi.">
+<meta property="og:description" content="MMA, boxe, muay thaï, K1 : résultats, programme des combats et un conseil pour ton sac. Gratuit, chaque lundi.">
 <link rel="icon" href="/assets/logo/logo_principal.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <style>
@@ -50,6 +50,34 @@ permalink: /
   .phone:before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:#000;border-radius:0 0 16px 16px;z-index:2}
   .phone iframe{width:100%;height:100%;border:0;border-radius:36px;background:#14151B}
   .preview .open{display:inline-block;margin-top:24px;color:var(--lime);font-weight:600}
+
+  /* Preuve sociale (masquée tant que INSCRITS < 100) */
+  .proof{display:none;margin:0 auto 22px;font-size:15px;color:var(--text)}
+  .proof b{color:var(--lime)}
+  /* Mini-calendrier sous le formulaire */
+  .next{width:100%;max-width:620px;margin:28px auto 0;background:var(--card);border-radius:18px;padding:16px 18px;text-align:left;display:none}
+  .next h3{font-size:13px;letter-spacing:2px;color:var(--lime);margin-bottom:10px}
+  .next ul{list-style:none}
+  .next li{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-top:1px solid #3a3a45;font-size:15px}
+  .next li:first-child{border-top:0}
+  .next .d{color:var(--grey);font-size:13px;min-width:86px}
+  .next .m{color:var(--grey);font-size:13px;display:block}
+  .next a{font-size:14px;font-weight:600}
+  /* Ce que tu reçois */
+  .gets{padding:72px 24px;max-width:1100px;margin:0 auto;text-align:center}
+  .gets h2,.team h2,.final h2{font-size:clamp(26px,3vw,36px);margin-bottom:28px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left}
+  .card{background:var(--card);border-radius:18px;padding:22px}
+  .card b{display:block;color:var(--lime);font-size:18px;margin-bottom:6px}
+  .card p{color:var(--text);font-size:15px}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}}
+  /* Qui écrit */
+  .team{padding:64px 24px;max-width:760px;margin:0 auto;text-align:center;color:var(--text)}
+  .team p{font-size:17px;margin-bottom:12px}
+  /* CTA final */
+  .final{padding:72px 24px;text-align:center;border-top:1px solid var(--card)}
+  .btn{display:inline-block;background:var(--lime);color:#2E2E37;font-weight:700;padding:16px 28px;border-radius:999px;text-decoration:none;font-size:17px}
+  .insta{display:none;margin-top:18px;color:var(--lime);font-weight:600}
 </style>
 </head>
 <body>
@@ -68,7 +96,8 @@ permalink: /
     <img class="hero-logo" src="/assets/logo/logo_principal.svg" alt="">
     <div class="kicker">UPPERCUT · BY SYNERVO</div>
     <h1>Les sports de combat <span>en 5 minutes</span>, chaque lundi.</h1>
-    <p class="lead">MMA, boxe anglaise, judo, JJB, muay thaï, karaté et taekwondo : on trie l'actu de la semaine, on t'explique <strong>pourquoi ça compte</strong> et on te donne <strong>un exercice à faire sur ton sac</strong>. Tout ça gratuitement.</p>
+    <p class="lead">Chaque lundi matin, l'essentiel du MMA, de la boxe, du muay thaï et des autres sports de combat : <strong>les résultats</strong>, <strong>le programme des combats à venir</strong> (heure de Paris + diffuseur) et <strong>un conseil à appliquer sur ton sac</strong>. Gratuit.</p>
+    <p class="proof" id="proof">Déjà <b id="nb-inscrits"></b> lecteurs chaque lundi.</p>
 
     <form class="signup" id="signup" method="POST" action="https://55284d33.sibforms.com/serve/MUIFAG8h5JdWZRQSffB-PQCeBEoWmHL9Vp89Un0HBv6XogwGtB1G7YXDOqTmuddVc2K0OBd5DX5wTmul8cRnc-gFJWIUn2g_vq7q5pd_qZo6q_mGuGud1GiNyHDlrIF9lQhC-YOOrD8gCJ5g78ySQGWcZ_684IaL8F4kNj7hNNsffIv3lfS0EqSq0ERhXA4zFnkIp1ZHEtQf7IHx6A==" novalidate>
       <div class="row">
@@ -85,7 +114,12 @@ permalink: /
       <input type="hidden" name="SOURCE" id="SOURCE" value="direct">
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
     </form>
-    <p class="reassure">Aucun spam. Désinscription en 1 clic.</p>
+    <p class="reassure">Gratuit · Aucun spam · Désinscription en 1 clic</p>
+    <div class="next" id="next">
+      <h3>PROCHAINS COMBATS</h3>
+      <ul id="next-list"></ul>
+      <a href="/calendrier">Tout le calendrier →</a>
+    </div>
     <a class="scroll-hint" href="/" id="to-preview">Voir le dernier numéro ↓</a>
   </section>
 
@@ -95,16 +129,55 @@ permalink: /
     <div class="phone"><iframe src="/numeros/dernier" title="Dernier numéro d'Uppercut"></iframe></div>
     <a class="open" href="/numeros/dernier" target="_blank" rel="noopener">Ouvrir en plein écran →</a>
   </section>
+
+  <section class="gets">
+    <h2>Ce que tu reçois chaque lundi</h2>
+    <div class="cards">
+      <div class="card"><b>L'actu qui compte</b><p>Les résultats du week-end et les infos de la semaine, triés et expliqués. Chaque info cite sa source.</p></div>
+      <div class="card"><b>Le programme des combats</b><p>Les combats à venir avec l'heure de Paris et le diffuseur, à ajouter à ton agenda en un clic.</p></div>
+      <div class="card"><b>Sur ton sac</b><p>Ce que tu peux tirer de l'actu pour ta prochaine séance d'entraînement.</p></div>
+    </div>
+  </section>
+
+  <section class="team">
+    <h2>Qui écrit Uppercut ?</h2>
+    <p>Nathan et Jules, les deux fondateurs de Synervo. On développe Fraka, un capteur connecté pour sac de frappe, et chaque semaine on trie l'actu combat pour toi.</p>
+    <p>Abonné à Uppercut, tu es le premier informé de l'avancée du capteur.</p>
+  </section>
+
+  <section class="final">
+    <h2>Le prochain numéro part lundi à 7h.</h2>
+    <a class="btn" href="/" id="cta-final">Je m'inscris gratuitement</a><br>
+    <a class="insta" id="insta" href="/" target="_blank" rel="noopener">Suis-nous sur Instagram →</a>
+  </section>
 </main>
 <footer class="site">Uppercut by Synervo · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/partenaires">Devenir partenaire</a><br>Rédigé avec l&#39;aide de l&#39;IA, vérifié par l&#39;équipe.</footer>
 <script>
 (function(){
+  // ===== RÉGLAGES (à modifier ici) =====
+  var INSCRITS = 0;        // nombre d'inscrits Brevo ; affiché seulement à partir de 100
+  var INSTAGRAM = "https://www.instagram.com/synervo.app/";      // ex. "https://www.instagram.com/uppercut.synervo/" ; vide = lien masqué
+  // =====================================
+  if(INSCRITS>=100){document.getElementById('nb-inscrits').textContent=INSCRITS.toLocaleString('fr-FR');document.getElementById('proof').style.display='block';}
+  if(INSTAGRAM){var ig=document.getElementById('insta');ig.href=INSTAGRAM;ig.style.display='inline-block';}
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  fetch('/assets/calendrier.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    var auj=new Date().toISOString().slice(0,10);
+    var evts=(d.evenements||[]).filter(function(e){return e.date>=auj;}).slice(0,3);
+    if(!evts.length)return;
+    document.getElementById('next-list').innerHTML=evts.map(function(e){
+      var j=new Date(e.date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+      return '<li><span class="d">'+esc(j)+(e.heure?'<br>'+esc(e.heure):'')+'</span><span><b>'+esc(e.affiche)+'</b><span class="m">'+[e.discipline,e.diffuseur].filter(Boolean).map(esc).join(' · ')+'</span></span></li>';
+    }).join('');
+    document.getElementById('next').style.display='block';
+  }).catch(function(){});
   // Provenance de l'inscription : ?source=instagram, meta, club-lannion… (attribut Brevo SOURCE)
   var src=new URLSearchParams(location.search).get('source');
   if(src){document.getElementById('SOURCE').value=src.slice(0,50);}
   // URL propre : on retire ?source=… et tout #… de la barre d'adresse une fois la provenance mémorisée
   if(location.search||location.hash){history.replaceState(null,'',location.pathname);}
   document.getElementById('cta-nav').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});document.getElementById('EMAIL').focus({preventScroll:true});});
+  document.getElementById('cta-final').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});document.getElementById('EMAIL').focus({preventScroll:true});});
   document.getElementById('to-preview').addEventListener('click',function(e){e.preventDefault();document.getElementById('apercu').scrollIntoView({behavior:'smooth'});});
 
   var form=document.getElementById('signup'),msg=document.getElementById('msg'),btn=document.getElementById('submit');

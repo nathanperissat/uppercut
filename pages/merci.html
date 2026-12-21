@@ -28,7 +28,22 @@ permalink: /merci
 <p style="font-size:19px;max-width:560px;margin:0 auto 10px">Tu recevras <strong style="color:#fff">Uppercut</strong> chaque lundi matin : les sports de combat en 5 minutes. Un e-mail de bienvenue vient de partir dans ta boîte.</p>
 <p style="max-width:560px;margin:0 auto 28px">Pour ne rien rater, ajoute <strong style="color:#B8F529">nathan@synervo.fr</strong> à tes contacts. Sur Gmail, si le mail arrive dans « Promotions », glisse-le dans « Principale ».</p>
 <p><a href="/numeros/dernier" style="display:inline-block;background:#B8F529;color:#2E2E37;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none">Lire le dernier numéro</a></p>
-<p style="margin-top:22px;font-size:14px">Un partenaire d'entraînement qui devrait lire ça ? Envoie-lui <a href="/">uppercut.synervo.fr</a></p>
+<div style="margin-top:30px;background:#2E2E37;border-radius:18px;padding:20px;max-width:560px;margin-left:auto;margin-right:auto">
+<p style="color:#fff;font-weight:600;margin-bottom:12px">Un partenaire d'entraînement qui devrait lire ça ?</p>
+<p><a id="wa" href="#" target="_blank" rel="noopener" style="display:inline-block;border:2px solid #B8F529;color:#B8F529;font-weight:700;padding:10px 20px;border-radius:999px;text-decoration:none;margin:4px">Partager sur WhatsApp</a>
+<a id="cp" href="#" style="display:inline-block;border:2px solid #B8F529;color:#B8F529;font-weight:700;padding:10px 20px;border-radius:999px;text-decoration:none;margin:4px">Copier le lien</a></p>
+<p id="ig" style="display:none;margin-top:10px"><a href="#" target="_blank" rel="noopener">Suis Uppercut sur Instagram →</a></p>
+</div>
+<script>
+(function(){
+  var INSTAGRAM = "https://www.instagram.com/synervo.app/"; // même valeur que dans accueil.html ; vide = lien masqué
+  var msg="Je suis abonné à Uppercut, l'actu des sports de combat en 5 minutes chaque lundi. Gratuit : ";
+  document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(msg+'https://uppercut.synervo.fr/?source=partage-whatsapp');
+  document.getElementById('cp').addEventListener('click',function(e){e.preventDefault();var b=this;
+    navigator.clipboard.writeText('https://uppercut.synervo.fr/?source=partage-lien').then(function(){b.textContent='Lien copié !';});});
+  if(INSTAGRAM){var p=document.getElementById('ig');p.querySelector('a').href=INSTAGRAM;p.style.display='block';}
+})();
+</script>
 </main>
 <footer class="site">Uppercut by Synervo · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/partenaires">Devenir partenaire</a><br>Rédigé avec l&#39;aide de l&#39;IA, vérifié par l&#39;équipe.</footer>
 </body>
