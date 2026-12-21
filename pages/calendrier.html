@@ -1,0 +1,81 @@
+---
+permalink: /calendrier
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendrier des combats — Uppercut by Synervo</title>
+<link rel="icon" href="/assets/logo/logo_principal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-in">
+  <a class="brand" href="/" aria-label="Uppercut, accueil"><img src="/assets/logo/logo_principal.svg" alt=""></a>
+  <nav aria-label="Navigation principale"><ul class="nav-links">
+    <li><a href="/">Accueil</a></li>
+    <li><a href="/calendrier" aria-current="page">Calendrier</a></li>
+    <li><a href="/articles">Articles</a></li>
+    <li><a href="/partenaires">Devenir partenaire</a></li>
+  </ul></nav>
+  <a class="nav-cta" href="/" id="cta-nav">S&#39;inscrire</a>
+</div></header>
+<main class="page" style="max-width:860px">
+<h1>Le calendrier des combats</h1>
+<p>MMA, boxe, muay thaï, K1 et galas français des prochaines semaines. Ajoute un combat à ton agenda en un clic. Mis à jour chaque dimanche avec Uppercut.</p>
+<div id="filtres" role="group" aria-label="Filtrer par discipline" style="display:flex;flex-wrap:wrap;gap:8px;margin:24px 0"></div>
+<div id="liste" aria-live="polite"><p>Chargement…</p></div>
+<p id="maj" style="margin-top:28px;font-size:12px;color:#8C8C8C"></p>
+</main>
+<style>
+  .chip{background:transparent;color:#fff;border:1px solid #8C8C8C;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:#B8F529;border-color:#B8F529;color:#2E2E37;font-weight:700}
+  .jour{color:#B8F529;font-weight:700;margin:26px 0 8px;font-size:15px}
+  .evt{background:#2E2E37;border-radius:14px;padding:16px 18px;margin-bottom:10px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .evt b{color:#fff;font-size:16px}
+  .evt .meta{font-size:13px;color:#8C8C8C;margin-top:4px}
+  .evt .tag{display:inline-block;font-size:11px;font-weight:700;background:#14151B;color:#B8F529;border-radius:999px;padding:2px 8px;margin-right:6px}
+  .evt .actions{display:flex;gap:8px;flex-shrink:0}
+  .evt .actions a{font-size:13px;font-weight:600;text-decoration:none;border:1px solid #B8F529;border-radius:999px;padding:6px 12px;color:#B8F529}
+</style>
+<script>
+(function(){
+  var liste=document.getElementById('liste'),filtres=document.getElementById('filtres'),evts=[],actif='Tous';
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function ics(e){
+    var d=new Date(e.iso),p=function(n){return String(n).padStart(2,'0');};
+    var f=function(x){return x.getUTCFullYear()+p(x.getUTCMonth()+1)+p(x.getUTCDate())+'T'+p(x.getUTCHours())+p(x.getUTCMinutes())+'00Z';};
+    var fin=new Date(d.getTime()+3*3600e3);
+    var dates=e.journee?('DTSTART;VALUE=DATE:'+e.date.replace(/-/g,'')):('DTSTART:'+f(d)+'\r\nDTEND:'+f(fin));
+    var txt='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Uppercut//Calendrier//FR\r\nBEGIN:VEVENT\r\nUID:'+e.iso+'-'+encodeURIComponent(e.affiche)+'@uppercut.synervo.fr\r\nDTSTAMP:'+f(new Date())+'\r\n'+dates+'\r\nSUMMARY:'+e.affiche+' ('+e.discipline+')\r\nDESCRIPTION:'+[e.evenement,e.diffuseur].filter(Boolean).join(' · ')+'\r\nEND:VEVENT\r\nEND:VCALENDAR';
+    return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(txt);
+  }
+  function rendre(){
+    var vus=evts.filter(function(e){return actif==='Tous'||e.discipline===actif;});
+    if(!vus.length){liste.innerHTML='<p>Aucun combat à venir dans cette catégorie pour le moment.</p>';return;}
+    var html='',jour='';
+    vus.forEach(function(e){
+      var j=new Date(e.date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});j=j.charAt(0).toUpperCase()+j.slice(1);
+      if(j!==jour){html+='<div class="jour">'+j+'</div>';jour=j;}
+      html+='<div class="evt"><div><span class="tag">'+esc(e.discipline)+'</span><b>'+esc(e.affiche)+'</b><div class="meta">'+[e.heure,e.evenement,e.diffuseur].filter(Boolean).map(esc).join(' · ')+'</div></div>'+
+            '<div class="actions"><a href="'+esc(e.agenda)+'" target="_blank" rel="noopener">+ Google Agenda</a><a href="'+ics(e)+'" download="uppercut-combat.ics">.ics</a></div></div>';
+    });
+    liste.innerHTML=html;
+  }
+  fetch('/assets/calendrier.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    var auj=new Date().toISOString().slice(0,10);
+    evts=(d.evenements||[]).filter(function(e){return e.date>=auj;});
+    ['Tous'].concat(Array.from(new Set(evts.map(function(e){return e.discipline;})))).forEach(function(c){
+      var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=c;b.setAttribute('aria-pressed',c===actif);
+      b.onclick=function(){actif=c;Array.prototype.forEach.call(filtres.children,function(x){x.setAttribute('aria-pressed',x===b);});rendre();};
+      filtres.appendChild(b);
+    });
+    document.getElementById('maj').textContent='Mis à jour le '+new Date(d.maj+'T12:00:00').toLocaleDateString('fr-FR')+'. Sources : calendrier Uppercut, mis à jour chaque semaine à partir des médias cités dans la newsletter. Horaires en heure de Paris, sous réserve de changement.';
+    rendre();
+  }).catch(function(){liste.innerHTML='<p>Le calendrier sera disponible avec le premier numéro.</p>';});
+})();
+</script>
+<footer class="site">Uppercut by Synervo · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/partenaires">Devenir partenaire</a><br>Rédigé avec l&#39;aide de l&#39;IA, vérifié par l&#39;équipe.</footer>
+</body>
+</html>
