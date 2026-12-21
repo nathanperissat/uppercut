@@ -28,6 +28,7 @@ def assembler(cfg, donnees, redac, numero, evts, version="email", sondage_liens=
     # Email : les combats des 14 prochains jours (8 max). La page /calendrier, elle, reçoit tout.
     fin = (d + dt.timedelta(days=13)).isoformat()
     prog = [e for e in evts if d.isoformat() <= e["date"] <= fin][:8]
+    ref = "{{ contact.CODE }}" if version == "email" else ""
     msg = ("Je lis Uppercut, la newsletter sports de combat du lundi matin (5 min, gratuite). "
            "Le numéro de la semaine et l'inscription ici : ")
     ctx = {
@@ -45,9 +46,12 @@ def assembler(cfg, donnees, redac, numero, evts, version="email", sondage_liens=
         "sondage": ({"question": m["sondage"]["question"], "choix": sondage_liens,
                      "resultat_precedent": m["sondage"].get("resultat_precedent", "")}
                     if rub.get("sondage", True) and m["sondage"] and sondage_liens else None),
-        "partage_whatsapp": "https://wa.me/?text=" + quote(msg + cfg["site"] + "/?source=partage-whatsapp"),
+        # Parrainage : dans l'e-mail, Brevo remplace {{ contact.CODE }} par le code de l'abonné (placé en fin d'URL,
+        # hors de quote(), sinon les accolades seraient encodées et Brevo ne le remplacerait pas). Sur le web : pas de code.
+        "partage_whatsapp": "https://wa.me/?text=" + quote(msg + cfg["site"] + "/?source=partage-whatsapp&ref=") + ref,
         "partage_mail": "mailto:?subject=" + quote("Je te conseille Uppercut 🥊") + "&body="
-                        + quote("Salut,\n\n" + msg + cfg["site"] + "/?source=partage-mail\n"),
+                        + quote("Salut,\n\n" + msg + cfg["site"] + "/?source=partage-mail&ref=") + ref,
+        "lien_perso": (cfg["site"] + "/?ref=" + ref) if version == "email" else None,
         "site": cfg["site"],
         # Brevo remplace {{ unsubscribe }} à l'envoi ; sur le web, lien vers la page d'accueil
         "unsubscribe": "{{ unsubscribe }}" if version == "email" else cfg["site"] + "/",
