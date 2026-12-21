@@ -182,7 +182,13 @@
       <td style="padding:0 5px 8px 5px;"><a href="{{partage_whatsapp}}" style="display:inline-block;background:#B8F529;color:#14151B;font-size:15px;font-weight:700;padding:13px 20px;border-radius:999px;text-decoration:none;">Sur WhatsApp</a></td>
       <td style="padding:0 5px 8px 5px;"><a href="{{partage_mail}}" style="display:inline-block;background:#14151B;color:#B8F529;font-size:15px;font-weight:700;padding:13px 20px;border-radius:999px;text-decoration:none;">Par e-mail</a></td>
     </tr></table>
+    {{#lien_perso}}
+    <p style="margin:8px 0 4px 0;font-size:15px;line-height:1.5;color:#14151B;"><strong>3 amis inscrits avec ton lien</strong> = accès prioritaire à la prévente du capteur Fraka + 10 % de remise. <a href="{{site}}/parrainage" style="color:#384E04;">Les paliers</a></p>
+    <p style="margin:4px 0 0 0;font-size:13px;color:#5B5B66;">Ton lien perso : <a href="{{lien_perso}}" style="color:#384E04;font-weight:700;">{{lien_perso}}</a></p>
+    {{/lien_perso}}
+    {{^lien_perso}}
     <p style="margin:4px 0 0 0;font-size:12px;color:#5B5B66;">Ou transfère simplement cet e-mail. Ton pote s'inscrit ici : <a href="{{site}}/?source=partage" style="color:#384E04;">uppercut.synervo.fr</a></p>
+    {{/lien_perso}}
   </td></tr>
 
   <!-- PIED DE PAGE -->
